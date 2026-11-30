@@ -1,20 +1,65 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
-  Theme tokens. Change colours here only; components use the Tailwind
-  classes generated from them (bg-canvas, text-fg, text-muted, bg-accent…).
+  Theme tokens. Light is the default; `.dark` on <html> switches the palette.
+  Components only use the Tailwind classes generated below (bg-canvas, text-fg,
+  text-muted, bg-accent, border-line…) or var(--…), never raw hex values.
 */
-@theme {
-  --color-canvas: #0a0a0c;
-  --color-surface: #121216;
-  --color-surface-2: #1a1a21;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.18);
-  --color-fg: #f2f2f3;
-  --color-muted: #9a9aa3;
-  --color-accent: #c6f34d;
-  --color-accent-2: #5ee7c6;
-  --color-on-accent: #0a0a0c;
+:root {
+  --canvas: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.18);
+  --fg: #0f172a;
+  --muted: #5b6478;
+  --accent: #4f46e5;
+  --accent-2: #0ea5e9;
+  --on-accent: #ffffff;
+  --glass: rgba(255, 255, 255, 0.62);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  --shadow-color: 15 23 42;
+  --code-kw: #7c3aed;
+  --code-var: #2563eb;
+  --code-str: #0f766e;
+  --code-bool: #c2410c;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0b0f1a;
+  --surface: #111827;
+  --surface-2: #1b2436;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --accent-2: #38bdf8;
+  --on-accent: #0b0f1a;
+  --glass: rgba(17, 24, 39, 0.55);
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --shadow-color: 0 0 0;
+  --code-kw: #c4b5fd;
+  --code-var: #93c5fd;
+  --code-str: #6ee7b7;
+  --code-bool: #fdba74;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -25,23 +70,23 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  color-scheme: dark;
 }
 
 body {
-  background: var(--color-canvas);
-  color: var(--color-fg);
+  background: var(--canvas);
+  color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -49,27 +94,52 @@ body {
 /* ---------- Utilities ---------- */
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Frosted glass surface */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 2px rgb(var(--shadow-color) / 0.04),
+    0 16px 40px -20px rgb(var(--shadow-color) / 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.dark .glass {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 24px 48px -24px rgb(0 0 0 / 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.glass-strong {
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+}
+
 /* Faint grid behind the hero, fading out towards the bottom */
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 100%);
 }
 
-.glow {
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-accent) 22%, transparent),
-    transparent
-  );
+/* Soft colour blobs behind the hero */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.dark .blob {
+  opacity: 0.35;
 }
 
 /* Scroll reveal: elements with data-reveal fade/slide in once visible */
@@ -86,7 +156,8 @@ body {
   transform: none;
 }
 
-/* Hero entrance */
+/* ---------- Motion ---------- */
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -105,7 +176,7 @@ body {
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 60%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
   }
   70% {
     box-shadow: 0 0 0 8px transparent;
@@ -115,17 +186,102 @@ body {
   animation: pulse-dot 2s ease-out infinite;
 }
 
-/* Infinite logo/skill marquee */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
 .marquee-track {
-  animation: marquee 40s linear infinite;
+  animation: marquee 45s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
+}
+
+/* 3D: mouse tilt wrapper (transform is set by Tilt.tsx) */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-out-expo);
+  will-change: transform;
+}
+.tilt.is-tilting {
+  transition: transform 0.12s ease-out;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* 3D: floating elements inside the hero scene */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, var(--z, 0px));
+  }
+  50% {
+    transform: translate3d(0, -12px, var(--z, 0px));
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* 3D: spinning glass cube */
+.cube-scene {
+  perspective: 800px;
+}
+@keyframes spin-cube {
+  from {
+    transform: rotateX(-24deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-24deg) rotateY(360deg);
+  }
+}
+.cube {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin-cube 22s linear infinite;
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 22%, transparent),
+    color-mix(in oklab, var(--accent-2) 14%, transparent)
+  );
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow: inset 0 0 24px color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+/* 3D: orbit ring with a travelling dot */
+@keyframes orbit {
+  to {
+    transform: rotateX(72deg) rotateZ(360deg);
+  }
+}
+.orbit {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px dashed color-mix(in oklab, var(--accent) 40%, transparent);
+  transform: rotateX(72deg);
+  animation: orbit 14s linear infinite;
+  transform-style: preserve-3d;
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 9999px;
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,7 +295,13 @@ body {
   }
   .animate-fade-up,
   .pulse-dot,
-  .marquee-track {
+  .marquee-track,
+  .float,
+  .cube,
+  .orbit {
     animation: none;
+  }
+  .tilt {
+    transition: none;
   }
 }

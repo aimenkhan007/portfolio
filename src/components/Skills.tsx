@@ -9,11 +9,11 @@ export default function Skills() {
       title="The tools I reach for."
       lead="A full-stack toolkit, from the browser to the database and the infrastructure in between."
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, gi) => (
           <div
             key={group.title}
-            className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-strong"
+            className="glass rounded-2xl p-6 transition-colors hover:border-accent/50"
             data-reveal
           >
             <p className="mb-4 font-mono text-xs text-accent">0{gi + 1}</p>
@@ -22,7 +22,7 @@ export default function Skills() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-md border border-line bg-surface-2 px-2.5 py-1 text-sm text-muted"
+                  className="rounded-md border border-line bg-surface-2 px-2.5 py-1 text-sm text-muted dark:bg-white/5"
                 >
                   {item}
                 </li>

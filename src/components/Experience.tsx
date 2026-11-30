@@ -8,7 +8,7 @@ export default function Experience() {
         {experience.map((job) => (
           <li key={`${job.company}-${job.period}`} className="relative pb-12 last:pb-0" data-reveal>
             <span
-              className="absolute top-1.5 -left-[2.3rem] size-3 rounded-full border-2 border-canvas bg-accent"
+              className="absolute top-1.5 -left-[2.3rem] size-3 rounded-full border-2 border-canvas bg-accent shadow-md shadow-accent/40"
               aria-hidden="true"
             />
             <p className="font-mono text-xs text-accent">{job.period}</p>

@@ -31,7 +31,7 @@ export default function Contact() {
   }
 
   const field =
-    "w-full rounded-md border border-line bg-surface-2 px-3.5 py-2.5 text-fg placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none";
+    "w-full rounded-md border border-line bg-surface-2 px-3.5 py-2.5 text-fg placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none dark:bg-white/5";
 
   return (
     <Section id="contact" eyebrow="05 — Contact" title={contact.heading} lead={contact.text}>
@@ -39,7 +39,7 @@ export default function Contact() {
         <div className="space-y-6" data-reveal>
           <a
             href={`mailto:${profile.email}`}
-            className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+            className="glass group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-accent"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent">
               <MailIcon />
@@ -51,7 +51,7 @@ export default function Contact() {
           </a>
           <a
             href={`tel:${profile.phoneE164}`}
-            className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+            className="glass group flex items-center gap-4 rounded-2xl p-5 transition-colors hover:border-accent"
           >
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent">
               <PhoneIcon />
@@ -66,7 +66,7 @@ export default function Contact() {
               href={profile.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+              className="glass inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <WhatsappIcon width={18} height={18} /> WhatsApp
             </a>
@@ -74,7 +74,7 @@ export default function Contact() {
               href={profile.socials.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-line px-4 py-2.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+              className="glass inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <LinkedinIcon width={18} height={18} /> LinkedIn
             </a>
@@ -84,7 +84,7 @@ export default function Contact() {
           </p>
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-surface p-6 sm:p-8" data-reveal>
+        <form onSubmit={onSubmit} className="glass rounded-2xl p-6 sm:p-8" data-reveal>
           {/* Honeypot: bots fill it, humans never see it */}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <div className="grid gap-5 sm:grid-cols-2">
@@ -114,7 +114,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status.kind === "sending"}
-              className="rounded-md bg-accent px-5 py-3 font-medium text-on-accent transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
+              className="rounded-md bg-accent px-5 py-3 font-medium text-on-accent shadow-lg shadow-accent/25 transition-transform hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
             >
               {status.kind === "sending" ? "Sending…" : "Send message"}
             </button>

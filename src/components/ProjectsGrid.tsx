@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { projectKinds, projects, type Project, type ProjectKind } from "@/data/profile";
 import { ArrowUpRightIcon } from "./Icons";
+import Tilt from "./Tilt";
 
 export default function ProjectsGrid() {
   const [kind, setKind] = useState<ProjectKind | "all">("all");
@@ -25,8 +26,8 @@ export default function ProjectsGrid() {
               onClick={() => setKind(k.id)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
                 active
-                  ? "border-accent bg-accent text-on-accent"
-                  : "border-line bg-surface text-muted hover:border-line-strong hover:text-fg"
+                  ? "border-accent bg-accent text-on-accent shadow-md shadow-accent/25"
+                  : "glass text-muted hover:border-accent/60 hover:text-fg"
               }`}
             >
               {k.label}
@@ -49,8 +50,9 @@ export default function ProjectsGrid() {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [from, to] = project.gradient ?? ["#6d5dfc", "#22d3ee"];
   return (
+    <Tilt max={6} scale={1.02} className="animate-fade-up h-full" >
     <article
-      className="group animate-fade-up flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all hover:-translate-y-1 hover:border-line-strong"
+      className="group glass flex h-full flex-col overflow-hidden rounded-2xl transition-colors hover:border-accent/50"
       style={{ "--delay": `${Math.min(index, 8) * 60}ms` } as React.CSSProperties}
     >
       {/* Cover */}
@@ -86,7 +88,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <p className="mt-3 flex-1 text-sm text-muted">{project.description}</p>
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <li key={tag} className="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-muted">
+            <li key={tag} className="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-muted dark:bg-white/5">
               {tag}
             </li>
           ))}
@@ -117,5 +119,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         )}
       </div>
     </article>
+    </Tilt>
   );
 }

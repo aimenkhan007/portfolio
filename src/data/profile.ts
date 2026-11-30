@@ -7,9 +7,9 @@ export const profile = {
   name: "Aimen Khan",
   initials: "AK",
   role: "Full-Stack Developer",
-  tagline: "I design and build fast, reliable web products end to end.",
+  tagline: "I build websites, web apps and mobile apps end to end.",
   intro:
-    "From pixel-perfect interfaces to the APIs and databases behind them. I care about clean code, performance and shipping things people actually use.",
+    "From the interface people tap to the APIs, databases and deployment behind it. I care about clean code, performance and shipping things people actually use.",
   location: "Pakistan · Remote",
   availability: "Available for new projects",
   email: "aimenkhan2510@gmail.com",
@@ -33,17 +33,17 @@ export const nav = [
 ];
 
 export const about = {
-  heading: "Turning ideas into production-ready software.",
+  heading: "From online stores to SaaS platforms and mobile apps.",
   paragraphs: [
-    "I'm a full-stack developer who enjoys owning the whole stack: UI, API, data and deployment. I've built marketing sites, dashboards and SaaS products, and I like making them quick, accessible and easy to maintain.",
-    "My day-to-day toolkit is TypeScript, React / Next.js and Astro on the front end, with Node.js APIs, SQL databases and serverless platforms like Vercel and Cloudflare on the back end.",
-    "When I'm not shipping, I'm usually exploring new tools, tightening Lighthouse scores or refactoring something that bugged me.",
+    "I'm a full-stack developer who builds complete products: the interface people use, the APIs and databases behind it, and the deployment that keeps it running. I've shipped e-commerce stores, agency and marketing websites, SaaS dashboards, custom business software and mobile apps.",
+    "On the web I work with TypeScript, React, Next.js and Astro, plus WordPress and WooCommerce for content-driven stores. For mobile I build cross-platform apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase, and SQL or NoSQL databases.",
+    "Recent work includes a WooCommerce skincare store, a Flutter grocery delivery app, and clinic, ERP, fintech and logistics platforms delivered through Digital X. Whatever the stack, the goal is the same: fast, accessible and easy to maintain.",
   ],
   highlights: [
-    { label: "End-to-end", text: "Front end, back end, database & deploy" },
-    { label: "Performance", text: "Lighthouse 90+ as a baseline, not a goal" },
-    { label: "Clean code", text: "Typed, tested and easy to hand over" },
-    { label: "Communication", text: "Clear updates, no surprises" },
+    { label: "Web development", text: "Marketing sites, e-commerce and web apps" },
+    { label: "App development", text: "Cross-platform iOS & Android apps with Flutter and React Native" },
+    { label: "Software & SaaS", text: "Dashboards, admin panels, APIs and integrations" },
+    { label: "End-to-end ownership", text: "Design, build, deploy, maintain. Clear updates, no surprises" },
   ],
 };
 
@@ -52,37 +52,51 @@ export type SkillGroup = { title: string; items: string[] };
 export const skills: SkillGroup[] = [
   {
     title: "Frontend",
-    items: ["TypeScript", "React", "Next.js", "Astro", "Flutter", "Tailwind CSS", "HTML & CSS", "Accessibility"],
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "Astro", "Tailwind CSS", "HTML & CSS", "Framer Motion", "Accessibility"],
+  },
+  {
+    title: "Mobile",
+    items: ["Flutter", "Dart", "React Native", "Expo", "iOS & Android", "Push notifications", "App Store & Play publishing"],
   },
   {
     title: "Backend",
-    items: ["Node.js", "REST APIs", "WordPress & WooCommerce", "Serverless Functions", "Authentication", "Firebase", "Webhooks"],
+    items: ["Node.js", "Express", "REST APIs", "GraphQL", "Authentication (JWT, OAuth)", "WordPress & WooCommerce", "PHP", "Stripe & payments", "Webhooks"],
   },
   {
     title: "Data & Cloud",
-    items: ["PostgreSQL", "SQLite / D1", "Prisma", "Vercel", "Cloudflare Workers", "Git & GitHub"],
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Supabase", "Prisma", "Redis", "Vercel", "Cloudflare Workers", "AWS", "Docker"],
   },
   {
-    title: "Practices",
-    items: ["Responsive design", "SEO", "Performance tuning", "Testing", "CI/CD", "Code review"],
+    title: "Tools & Practices",
+    items: ["Git & GitHub", "GitHub Actions / CI/CD", "Jest & Playwright", "Figma", "SEO", "Performance tuning", "Responsive design", "Code review"],
+  },
+  {
+    title: "AI & Automation",
+    items: ["OpenAI & Claude APIs", "AI chat assistants", "n8n / Zapier automations", "Cursor & Copilot", "Prompt engineering"],
   },
 ];
 
-/* Shown in the scrolling strip under the hero. */
+/* Shown in the scrolling strip under the hero. The first four also appear in the hero code card. */
 export const stackMarquee = [
   "TypeScript",
   "React",
   "Next.js",
-  "Astro",
   "Flutter",
   "Node.js",
+  "Astro",
+  "React Native",
   "WordPress",
   "Tailwind CSS",
   "PostgreSQL",
+  "MongoDB",
+  "Firebase",
+  "Supabase",
   "Prisma",
+  "Docker",
+  "AWS",
   "Vercel",
   "Cloudflare",
-  "Git",
+  "Stripe",
   "Figma",
 ];
 

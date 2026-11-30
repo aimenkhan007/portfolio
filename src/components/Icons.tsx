@@ -111,3 +111,47 @@ export function CheckIcon(p: Props) {
     </svg>
   );
 }
+
+export function SunIcon(p: Props) {
+  return (
+    <svg {...base} {...p}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+export function MoonIcon(p: Props) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </svg>
+  );
+}
+
+export function ZapIcon(p: Props) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z" />
+    </svg>
+  );
+}
+
+export function LayersIcon(p: Props) {
+  return (
+    <svg {...base} {...p}>
+      <path d="m12 2 9 5-9 5-9-5 9-5z" />
+      <path d="m3 12 9 5 9-5" />
+      <path d="m3 17 9 5 9-5" />
+    </svg>
+  );
+}
+
+export function SmartphoneIcon(p: Props) {
+  return (
+    <svg {...base} {...p}>
+      <rect x="6" y="2" width="12" height="20" rx="2" />
+      <path d="M11 18h2" />
+    </svg>
+  );
+}

@@ -15,7 +15,7 @@ export default function About() {
           {about.highlights.map((h) => (
             <li
               key={h.label}
-              className="flex gap-3 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong"
+              className="glass flex gap-3 rounded-xl p-4 transition-colors hover:border-accent/50"
               data-reveal
             >
               <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
