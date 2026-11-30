@@ -1,16 +1,22 @@
 /*
   ALL site content lives in this file. Edit the text here and the pages
-  update automatically. Anything marked TODO is a placeholder to replace.
+  update automatically.
 */
 
 export const profile = {
   name: "Aimen Khan",
   initials: "AK",
-  role: "Full-Stack Developer",
-  tagline: "I build websites, web apps and mobile apps end to end.",
+  /* Profile photo in public/. Set to null to fall back to the initials badge. */
+  avatar: "/avatar.jpg" as string | null,
+  role: "Full-Stack Software Developer",
+  /* Short descriptor used in the footer and social previews. */
+  descriptor: "Full-stack software developer building web applications, SaaS platforms, business systems and mobile apps.",
+  tagline: "I turn business ideas into working software.",
+  /* Hero supporting statement. */
   intro:
-    "From the interface people tap to the APIs, databases and deployment behind it. I care about clean code, performance and shipping things people actually use.",
-  location: "Pakistan · Remote",
+    "I design and build scalable web applications, SaaS platforms, business dashboards and mobile apps: the interface people use, the APIs and databases behind it, and the deployment that keeps it running.",
+  location: "Pakistan",
+  workMode: "Remote",
   availability: "Available for new projects",
   email: "aimenkhan2510@gmail.com",
   /* Shown as-is; the links use the international form below. */
@@ -25,27 +31,61 @@ export const profile = {
 };
 
 export const nav = [
+  { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
+export const cta = {
+  primary: "View my work",
+  secondary: "Let's work together",
+  nav: "Let's talk",
+};
+
 export const about = {
-  heading: "From online stores to SaaS platforms and mobile apps.",
+  heading: "I build the software behind ambitious ideas.",
   paragraphs: [
     "I'm a full-stack developer who builds complete products: the interface people use, the APIs and databases behind it, and the deployment that keeps it running. I've shipped e-commerce stores, agency and marketing websites, SaaS dashboards, custom business software and mobile apps.",
     "On the web I work with TypeScript, React, Next.js and Astro, plus WordPress and WooCommerce for content-driven stores. For mobile I build cross-platform apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase, and SQL or NoSQL databases.",
     "Recent work includes a WooCommerce skincare store, a Flutter grocery delivery app, and clinic, ERP, fintech and logistics platforms delivered through Digital X. Whatever the stack, the goal is the same: fast, accessible and easy to maintain.",
   ],
-  highlights: [
-    { label: "Web development", text: "Marketing sites, e-commerce and web apps" },
-    { label: "App development", text: "Cross-platform iOS & Android apps with Flutter and React Native" },
-    { label: "Software & SaaS", text: "Dashboards, admin panels, APIs and integrations" },
-    { label: "End-to-end ownership", text: "Design, build, deploy, maintain. Clear updates, no surprises" },
+  /* Quick facts shown in the About profile card. */
+  facts: [
+    { label: "Based in", value: "Pakistan" },
+    { label: "Working", value: "Remote, with clients anywhere" },
+    { label: "Focus", value: "Web, SaaS & mobile products" },
+    { label: "Status", value: "Available for new projects" },
   ],
 };
+
+/* "What I build": product-building capabilities. Icons are keys into Capabilities.tsx. */
+export type Capability = { icon: string; title: string; text: string };
+
+export const capabilities: Capability[] = [
+  { icon: "layers", title: "SaaS platforms", text: "Multi-tenant dashboards, billing, roles and real-time data." },
+  { icon: "globe", title: "Web applications", text: "Fast, accessible apps and marketing sites with Next.js, React and Astro." },
+  { icon: "cart", title: "E-commerce stores", text: "WooCommerce and custom storefronts with checkout, tracking and payments." },
+  { icon: "smartphone", title: "Mobile applications", text: "Cross-platform iOS and Android apps with Flutter and React Native." },
+  { icon: "chart", title: "Business dashboards", text: "Admin panels, reporting and live monitoring views for operations teams." },
+  { icon: "plug", title: "APIs & integrations", text: "REST and GraphQL APIs, webhooks, payments and third-party systems." },
+  { icon: "server", title: "Custom business software", text: "ERP, logistics and clinic systems shaped around how a business works." },
+  { icon: "workflow", title: "Business automation", text: "AI assistants and n8n or Zapier workflows that remove repetitive work." },
+];
+
+/* How a project runs, from first call to launch. */
+export type Step = { icon: string; title: string; text: string };
+
+export const approach: Step[] = [
+  { icon: "search", title: "Understand", text: "Goals, users, constraints and the systems already in place." },
+  { icon: "pen", title: "Design", text: "Data model, architecture and interface, agreed before code." },
+  { icon: "code", title: "Build", text: "Clean, typed, reviewed code shipped in small increments." },
+  { icon: "plug", title: "Integrate", text: "Payments, auth, email, third-party APIs and existing tools." },
+  { icon: "test", title: "Test", text: "Automated tests, performance checks and real-device QA." },
+  { icon: "rocket", title: "Launch", text: "Deployment, monitoring, handover docs and ongoing support." },
+];
 
 export type SkillGroup = { title: string; items: string[] };
 
@@ -76,7 +116,7 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-/* Shown in the scrolling strip under the hero. The first four also appear in the hero code card. */
+/* Technology labels used in the hero visual (first items are the pipeline row). */
 export const stackMarquee = [
   "TypeScript",
   "React",
@@ -106,7 +146,7 @@ export const projectKinds: { id: ProjectKind | "all"; label: string }[] = [
   { id: "all", label: "All" },
   { id: "web", label: "Websites" },
   { id: "software", label: "Software & SaaS" },
-  { id: "app", label: "Apps" },
+  { id: "app", label: "Mobile apps" },
 ];
 
 export type Project = {
@@ -279,39 +319,42 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
-    // TODO: confirm dates and details
     role: "Full-Stack Developer",
     company: "Digital X",
-    period: "2025 — Present",
-    summary: "Building and maintaining the agency's web platform and client projects.",
+    period: "Mar 2025 — Present",
+    summary:
+      "Designing and building websites, web apps, mobile apps and custom software for the agency and its clients, end to end.",
     bullets: [
-      "Designed and shipped the agency site: Astro, React islands, Tailwind, Cloudflare Workers.",
-      "Built the lead pipeline: validation, Turnstile, D1 storage and transactional email.",
-      "Owned SEO and performance: structured data, sitemaps, security headers, Lighthouse 90+.",
+      "Build e-commerce and marketing websites with WordPress, WooCommerce, Next.js and Astro, including the agency's own site.",
+      "Deliver SaaS dashboards and custom business software such as clinic, ERP, fintech and logistics platforms.",
+      "Ship cross-platform iOS and Android apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase.",
+      "Own the full lifecycle: UI, APIs and databases, deployment, SEO and performance.",
     ],
   },
   {
-    // TODO: replace with your real experience
-    role: "Freelance Web Developer",
-    company: "Self-employed",
-    period: "2023 — 2025",
-    summary: "Delivered websites and web apps for small businesses and startups.",
+    role: "Software Developer",
+    company: "Freelance",
+    period: "Jul 2023 — Jan 2025",
+    summary: "Built SaaS products, custom software, mobile apps and web apps for clients as an independent developer.",
     bullets: [
-      "Scoped, designed and built projects end to end for clients across several industries.",
-      "Set up hosting, domains, analytics and handover documentation.",
+      "Developed SaaS platforms and business software from requirements through launch.",
+      "Built mobile apps and web applications for small businesses and startups.",
+      "Handled hosting, deployment and handover so clients could run their products independently.",
     ],
   },
 ];
 
 export const contact = {
   heading: "Let's build something.",
-  text: "Have a project in mind, a role to fill or just want to say hi? Send a message and I'll get back to you within a day.",
+  text: "Have a project, product, business system or idea that needs to become real software? Send a message and I'll get back to you within a day.",
+  cta: "Start a conversation",
 };
 
 export const site = {
-  title: "Aimen Khan — Full-Stack Developer",
+  title: "Aimen Khan — Full-Stack Software Developer",
   description:
-    "Portfolio of Aimen Khan, a full-stack developer building fast, reliable web products with TypeScript, React, Next.js and Node.js.",
+    "Aimen Khan is a full-stack software developer building scalable web applications, SaaS platforms, business systems and mobile apps with TypeScript, React, Next.js, Node.js and Flutter.",
+  keywords: ["Aimen Khan", "full-stack developer", "software developer", "Next.js", "React", "Flutter", "SaaS", "mobile apps", "Pakistan"],
   /* Set NEXT_PUBLIC_SITE_URL on Vercel once you know your domain. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aimenkhan.vercel.app",
 };

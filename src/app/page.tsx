@@ -1,12 +1,14 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
+import Capabilities from "@/components/Capabilities";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
+import Approach from "@/components/Approach";
+import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { profile, site } from "@/data/profile";
+import { profile, site, skills } from "@/data/profile";
 
 export default function Home() {
   const jsonLd = {
@@ -14,9 +16,13 @@ export default function Home() {
     "@type": "Person",
     name: profile.name,
     jobTitle: profile.role,
+    description: site.description,
     email: `mailto:${profile.email}`,
     telephone: profile.phoneE164,
     url: site.url,
+    image: profile.avatar ? `${site.url}${profile.avatar}` : undefined,
+    address: { "@type": "PostalAddress", addressCountry: "PK" },
+    knowsAbout: skills.flatMap((g) => g.items).slice(0, 24),
     sameAs: Object.values(profile.socials),
   };
 
@@ -26,9 +32,11 @@ export default function Home() {
       <main id="main" className="flex-1">
         <Hero />
         <About />
-        <Skills />
+        <Capabilities />
         <Projects />
         <Experience />
+        <Approach />
+        <Skills />
         <Contact />
       </main>
       <Footer />

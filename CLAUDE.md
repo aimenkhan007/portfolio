@@ -6,26 +6,31 @@ Personal portfolio site for **Aimen Khan, full-stack developer** (web, mobile ap
 
 - **Next.js 16** (App Router, `cacheComponents` on) + **TypeScript** + **Tailwind CSS v4** (config lives in `src/app/globals.css`, no tailwind.config).
 - Fonts: Geist Sans + Geist Mono via `next/font`.
-- One page (`src/app/page.tsx`) made of sections: Header, Hero, About, Skills, Projects, Experience, Contact, Footer.
-- Client components only where needed: `Header` (menu, scroll state), `ThemeToggle`, `Tilt` (3D mouse tilt), `ProjectsGrid` (filter tabs), `Contact` (form), `Reveal` (scroll-reveal observer). Everything else is server-rendered.
+- One page (`src/app/page.tsx`) made of sections: Header, Hero, About, Capabilities, Projects, Experience, Approach, Skills, Contact, Footer.
+- Client components only where needed: `Header` (menu, scroll + active-section state), `Tilt` (mouse tilt for the hero visual), `ProjectsGrid` (filter tabs), `Contact` (form), `Reveal` (scroll-reveal observer). Everything else is server-rendered.
 - Hosting: **Vercel free tier**, free `*.vercel.app` domain. Every push to `main` redeploys.
 
 ## Content rules
 
 - **All copy lives in `src/data/profile.ts`**: profile (name, role, email, phone, WhatsApp, LinkedIn, location), nav, about, skills, marquee, projects, experience, contact, site metadata. Components never hardcode text.
+- `capabilities` and `approach` arrays feed the "What I build" and "How I work" sections; `cta` holds button labels. Hero proof numbers are computed from `projects`, never typed by hand.
 - Projects have a `kind` (`web` | `software` | `app`) that drives the filter tabs, a `badge` ("Live" or "Via Digital X"), an optional `live` URL and an optional `more` link. Covers are in `public/projects/` (1200px JPEGs).
 - The three live sites are real: eshaorganics.com (WordPress/WooCommerce), kissankidukan.com (Flutter web + Firebase), digitalx-ai.com (Astro). The nine software/SaaS/app entries are the concept showcase projects from the Digital X portfolio and link to `digitalx-ai.com/portfolio/<slug>`.
 - **No GitHub links anywhere on the site** (owner's choice). Socials are LinkedIn, email and WhatsApp only.
-- Experience entries are still placeholders to confirm with the owner.
+- Experience entries were confirmed by the owner on 30 Nov 2026: Digital X (Mar 2025 — Present, Full-Stack Developer) and Freelance (Jul 2023 — Jan 2025, Software Developer).
 - Add a résumé by dropping `resume.pdf` in `public/` and setting `resumeUrl` in `profile.ts`.
+- Profile photo: `public/avatar.jpg` (640px, 3D cartoon portrait supplied by the owner), referenced by `profile.avatar`. Shown in the header (replaces the initials box) and the About card. Set `avatar` to `null` to fall back to initials.
 
 ## Design
 
-- **Light theme is the default** (owner asked for light and a "more professional" colour than the original lime green). Dark mode is a toggle; the choice is saved in `localStorage("theme")` and applied by an inline `<head>` script before paint. `.dark` on `<html>` switches the palette (`@custom-variant dark`).
-- All colours are CSS variables at the top of `globals.css` (`--canvas`, `--surface`, `--fg`, `--muted`, `--accent` indigo, `--accent-2` sky, `--glass`, code-syntax colours). Use the Tailwind classes they generate (`bg-canvas`, `text-fg`, `text-muted`, `bg-accent`, `border-line`…), never raw hex in components.
-- `.glass` = frosted surface (backdrop-blur, translucent background, soft shadow). Used on the header when scrolled, chips, cards and the form.
-- 3D: `Tilt.tsx` applies perspective rotation from the mouse (fine pointers only, off with reduced motion). The hero scene contains the code card, a CSS cube (`.cube`), an orbit ring (`.orbit`) and floating chips (`.float`) at different `translateZ` depths. Project cards also use `Tilt`.
-- Motion: hero uses `animate-fade-up`; everything below the fold uses `data-reveal` (handled by `Reveal.tsx`). Cards rendered by client-side filtering must use `animate-fade-up`, not `data-reveal`, because the observer only runs at mount. Everything respects `prefers-reduced-motion`.
+- **Single dark theme, no toggle** (owner's redesign brief, 30 Nov 2026). Deep navy canvas `#070a12`, electric blue `--accent` + indigo `--accent-2`, violet only as a faint tint. All tokens are CSS variables at the top of `globals.css`; use the Tailwind classes they generate (`bg-canvas`, `bg-surface`, `text-fg`, `text-muted`, `bg-accent`, `border-line`…), never raw hex in components.
+- **Background**: one fixed `.site-bg` layer in `layout.tsx` (faint grid, radial lighting, two slow-drifting glows, SVG grain). Sections have no backgrounds of their own.
+- **Surfaces**: `.panel` (solid card) + `.panel-hover` (border illumination, 2px lift, soft glow). `.glass` only on the header when scrolled, the hero visual and the mobile menu. Buttons: `.btn .btn-primary` (gradient) / `.btn .btn-secondary` (outline).
+- **Section pattern**: `Section.tsx` renders `.eyebrow` ("0N — Label"), heading and optional lead (`split` puts the lead beside the heading). Order on the page: Hero, About (`#about`), Capabilities (`#capabilities`), Work (`#work`), Experience, Approach (`#approach`), Skills, Contact.
+- **Hero visual** is `HeroVisual.tsx`: an abstract engineering window (API route code, throughput bars, deploy/test tiles, pipeline row) with floating stack labels, wrapped in `Tilt` (max 4°). No avatar card, orb or cube in the hero. The portrait appears only in the header and the About card.
+- **Projects** (`ProjectsGrid.tsx`): first card is full-width featured, next two half-width, the rest thirds. Hover = image scale + border glow + arrow nudge. No 3D tilt on cards.
+- **Motion**: hero uses `animate-fade-up`; everything below the fold is wrapped in `<Reveal as="li" delay={i * 70}>` (`Reveal.tsx`, a client component that owns the `is-visible` class via state). Never add `is-visible` or `data-reveal` from outside React: an earlier global observer mutated server HTML before Suspense boundaries hydrated and caused hydration mismatches. Cards rendered by client-side filtering use `animate-fade-up`. Everything respects `prefers-reduced-motion`.
+- Header highlights the active section with an IntersectionObserver; mobile menu is a full-height panel toggled with `inert`.
 - Don't call `new Date()` inside a component render: with `cacheComponents` the prerender fails. Compute at module scope (see `Footer.tsx`).
 
 ## Contact form

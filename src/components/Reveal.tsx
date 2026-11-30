@@ -1,39 +1,51 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState, type FormEventHandler, type ReactNode } from "react";
+
+type Props = {
+  /* Element to render. Defaults to a div. */
+  as?: "div" | "li" | "ul" | "ol" | "aside" | "form" | "section";
+  /* Stagger in ms; pass index * 70 for items in a list. */
+  delay?: number;
+  className?: string;
+  children?: ReactNode;
+  onSubmit?: FormEventHandler<HTMLFormElement>;
+};
 
 /*
-  Watches every [data-reveal] element and adds .is-visible when it scrolls
-  into view. Siblings revealed together get a small stagger via --delay.
+  Fades its element in once it scrolls into view. React owns the class and the
+  delay, so the server HTML and the hydrated tree always match. Reduced motion
+  is handled in CSS ([data-reveal] is simply visible there).
 */
-export default function Reveal() {
+export default function Reveal({ as: Tag = "div", delay = 0, className = "", children, onSubmit }: Props) {
+  const [node, setNode] = useState<HTMLElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    if (els.length === 0) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      els.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
+    if (!node) return;
     const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        visible.forEach((entry, i) => {
-          const el = entry.target as HTMLElement;
-          if (!el.style.getPropertyValue("--delay")) {
-            el.style.setProperty("--delay", `${Math.min(i, 8) * 70}ms`);
-          }
-          el.classList.add("is-visible");
-          io.unobserve(el);
-        });
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          io.disconnect();
+        }
       },
       { rootMargin: "0px 0px -10% 0px", threshold: 0.1 },
     );
-
-    els.forEach((el) => io.observe(el));
+    io.observe(node);
     return () => io.disconnect();
-  }, []);
+  }, [node]);
 
-  return null;
+  return (
+    <Tag
+      ref={setNode}
+      data-reveal=""
+      /* Only the form variant wires this; widened so the union of tags accepts it. */
+      onSubmit={onSubmit as FormEventHandler<HTMLElement> | undefined}
+      className={`${className} ${visible ? "is-visible" : ""}`.trim()}
+      style={{ "--delay": `${delay}ms` } as React.CSSProperties}
+    >
+      {children}
+    </Tag>
+  );
 }
