@@ -6,44 +6,51 @@ import { ArrowRightIcon } from "./Icons";
 
 export default function About() {
   return (
-    <Section id="about" eyebrow="01 — About" title={about.heading}>
-      <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        <Reveal className="space-y-6 text-lg leading-relaxed text-muted">
-          {about.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+    <Section id="about" index="01" label="About" title={about.heading}>
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="space-y-6 text-lg leading-relaxed text-muted lg:col-span-7 lg:col-start-5">
+          {about.paragraphs.map((p, i) =>
+            i === 0 ? (
+              <p key={p} className="words text-xl leading-relaxed sm:text-2xl">
+                {p.split(" ").map((word, w) => (
+                  <span key={w} className="w" style={{ "--i": w } as React.CSSProperties}>
+                    {word}{" "}
+                  </span>
+                ))}
+              </p>
+            ) : (
+              <p key={p}>{p}</p>
+            ),
+          )}
         </Reveal>
 
-        {/* Profile card */}
-        <Reveal as="aside" delay={120} className="panel self-start rounded-xl p-6 lg:sticky lg:top-24">
-          <div className="flex items-center gap-4">
+        {/* Profile card: square portrait + facts table */}
+        <Reveal as="aside" delay={120} className="panel self-start lg:col-span-4 lg:col-start-1 lg:row-start-1">
+          <div className="flex items-center gap-4 border-b border-line p-5">
             {profile.avatar && (
               <Image
                 src={profile.avatar}
                 alt={`Portrait of ${profile.name}`}
                 width={192}
                 height={192}
-                className="size-16 shrink-0 rounded-full object-cover ring-1 ring-line-strong"
+                className="size-16 shrink-0 object-cover grayscale"
               />
             )}
             <div className="min-w-0">
-              <p className="text-lg font-semibold tracking-tight text-fg">{profile.name}</p>
-              <p className="text-sm text-muted">{profile.role}</p>
+              <p className="font-medium tracking-tight text-fg">{profile.name}</p>
+              <p className="label mt-1">{profile.role}</p>
             </div>
           </div>
-
-          <dl className="mt-6 divide-y divide-line border-y border-line">
+          <dl>
             {about.facts.map((f) => (
-              <div key={f.label} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3 text-sm">
-                <dt className="font-mono text-xs leading-6 tracking-wide text-muted uppercase">{f.label}</dt>
+              <div key={f.label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line px-5 py-3 text-sm">
+                <dt className="label pt-0.5">{f.label}</dt>
                 <dd className="text-fg">{f.value}</dd>
               </div>
             ))}
           </dl>
-
-          <a href="#contact" className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
-            {cta.secondary}
-            <ArrowRightIcon width={16} height={16} className="transition-transform group-hover:translate-x-0.5" />
+          <a href="#contact" className="link label m-5 text-fg">
+            {cta.secondary} <ArrowRightIcon width={14} height={14} />
           </a>
         </Reveal>
       </div>

@@ -12,6 +12,8 @@ export const profile = {
   /* Short descriptor used in the footer and social previews. */
   descriptor: "Full-stack software developer building web applications, SaaS platforms, business systems and mobile apps.",
   tagline: "I turn business ideas into working software.",
+  /* The hero's second line cycles through these; the first is the real title and is what crawlers see. */
+  heroLines: ["Full-Stack Software Developer", "Web applications", "SaaS platforms", "Mobile apps", "Business systems"],
   /* Hero supporting statement. */
   intro:
     "I design and build scalable web applications, SaaS platforms, business dashboards and mobile apps: the interface people use, the APIs and databases behind it, and the deployment that keeps it running.",
@@ -75,17 +77,6 @@ export const capabilities: Capability[] = [
   { icon: "workflow", title: "Business automation", text: "AI assistants and n8n or Zapier workflows that remove repetitive work." },
 ];
 
-/* How a project runs, from first call to launch. */
-export type Step = { icon: string; title: string; text: string };
-
-export const approach: Step[] = [
-  { icon: "search", title: "Understand", text: "Goals, users, constraints and the systems already in place." },
-  { icon: "pen", title: "Design", text: "Data model, architecture and interface, agreed before code." },
-  { icon: "code", title: "Build", text: "Clean, typed, reviewed code shipped in small increments." },
-  { icon: "plug", title: "Integrate", text: "Payments, auth, email, third-party APIs and existing tools." },
-  { icon: "test", title: "Test", text: "Automated tests, performance checks and real-device QA." },
-  { icon: "rocket", title: "Launch", text: "Deployment, monitoring, handover docs and ongoing support." },
-];
 
 export type SkillGroup = { title: string; items: string[] };
 
@@ -105,10 +96,6 @@ export const skills: SkillGroup[] = [
   {
     title: "Data & Cloud",
     items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Supabase", "Prisma", "Redis", "Vercel", "Cloudflare Workers", "AWS", "Docker"],
-  },
-  {
-    title: "Tools & Practices",
-    items: ["Git & GitHub", "GitHub Actions / CI/CD", "Jest & Playwright", "Figma", "SEO", "Performance tuning", "Responsive design", "Code review"],
   },
   {
     title: "AI & Automation",

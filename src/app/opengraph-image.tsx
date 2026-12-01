@@ -5,7 +5,7 @@ export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/* Social preview card, generated at build time. Matches the site's dark navy system. */
+/* Social preview card, generated at build time. Matches the site's editorial system. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -16,23 +16,23 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 72,
-          background: "radial-gradient(70% 60% at 50% -10%, rgba(91,140,255,0.28), rgba(7,10,18,0) 70%), #070a12",
-          color: "#e8ecf4",
+          padding: 64,
+          background: "#0a0a0a",
+          color: "#f4f4f0",
           fontFamily: "sans-serif",
+          border: "1px solid rgba(244,244,240,0.2)",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 24, color: "#8d97ab" }}>
-          <div style={{ width: 10, height: 10, borderRadius: 999, background: "#34d399" }} />
-          {profile.availability} · {profile.workMode}
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 2, color: "#8c8c86", textTransform: "uppercase" }}>
+          <span>{profile.availability} · {profile.workMode}</span>
+          <span>{site.url.replace(/^https?:\/\//, "")}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{profile.name}</div>
-          <div style={{ fontSize: 44, color: "#5b8cff", marginTop: 14, letterSpacing: -1 }}>{profile.role}</div>
-          <div style={{ fontSize: 26, color: "#8d97ab", marginTop: 30, maxWidth: 940, lineHeight: 1.4 }}>{profile.descriptor}</div>
+          <div style={{ fontSize: 112, fontWeight: 500, letterSpacing: -6, lineHeight: 0.95 }}>{profile.name}</div>
+          <div style={{ fontSize: 56, color: "#8c8c86", marginTop: 12, letterSpacing: -2 }}>{profile.role}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8d97ab" }}>
-          <span>{site.url.replace(/^https?:\/\//, "")}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#8c8c86" }}>
+          <div style={{ width: 10, height: 10, background: "#3d7bff" }} />
           <span>Web · Mobile · SaaS</span>
         </div>
       </div>

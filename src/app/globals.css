@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Single dark theme: deep navy canvas, electric blue / indigo
-  accents, violet only as a faint atmospheric tint.
-  Components use the Tailwind classes generated below (bg-canvas, text-fg,
-  text-muted, bg-accent, border-line…) or var(--…), never raw hex values.
+  Design tokens. Editorial Swiss minimalism + developer brutalism:
+  one dark neutral canvas, off-white type, a single blue accent, hairline
+  rules instead of shadows, square corners, monospace metadata.
+  Components only use the Tailwind classes generated below or var(--…).
 */
 :root {
-  --canvas: #070a12;
-  --canvas-2: #0a0f1c;
-  --surface: #0d1322;
-  --surface-2: #121a2c;
-  --line: rgba(148, 163, 184, 0.1);
-  --line-strong: rgba(148, 163, 184, 0.24);
-  --fg: #e8ecf4;
-  --muted: #8d97ab;
-  --accent: #5b8cff;
-  --accent-2: #7c6cff;
-  --violet: #a78bfa;
+  --canvas: #0a0a0a;
+  --surface: #0f0f0f;
+  --surface-2: #161616;
+  --line: rgba(244, 244, 240, 0.12);
+  --line-strong: rgba(244, 244, 240, 0.3);
+  --fg: #f4f4f0;
+  --muted: #8c8c86;
+  --accent: #3d7bff;
   --on-accent: #ffffff;
-  --glass: rgba(13, 19, 34, 0.6);
-  --grid-line: rgba(148, 163, 184, 0.06);
-  --code-kw: #b4a6ff;
-  --code-var: #8fb4ff;
-  --code-str: #7fd9b5;
-  --code-bool: #ffb88a;
-  --code-fn: #f2c66d;
+  --grid-line: rgba(244, 244, 240, 0.045);
+  --code-kw: #c9c9c2;
+  --code-var: #f4f4f0;
+  --code-str: #3d7bff;
+  --code-bool: #3d7bff;
+  --code-fn: #f4f4f0;
+  /* Delay added to hero entrance animations so they start after the intro curtain. */
+  --intro: 1150ms;
   color-scheme: dark;
+}
+html[data-intro="done"] {
+  --intro: 0ms;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
-  --color-canvas-2: var(--canvas-2);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-line: var(--line);
@@ -39,8 +39,6 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
-  --color-violet: var(--violet);
   --color-on-accent: var(--on-accent);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -51,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4rem;
   background: var(--canvas);
 }
 
@@ -61,21 +59,21 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--fg);
+  color: var(--canvas);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline-offset: 2px;
 }
 
-/* ---------- Atmospheric background (fixed, behind everything) ---------- */
+/* ---------- Background: flat canvas, faint grid, grain ---------- */
 
 .site-bg {
   position: fixed;
@@ -90,171 +88,184 @@ body {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 10%, transparent 100%);
-}
-.site-bg-light {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(60% 45% at 50% -5%, rgba(91, 140, 255, 0.18), transparent 70%),
-    radial-gradient(40% 35% at 90% 10%, rgba(124, 108, 255, 0.12), transparent 70%),
-    radial-gradient(45% 40% at 5% 25%, rgba(91, 140, 255, 0.08), transparent 70%);
-}
-.site-bg-glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  will-change: transform;
-  animation: glow-drift 28s ease-in-out infinite alternate;
-}
-.site-bg-glow-1 {
-  top: -18rem;
-  left: 10%;
-  width: 48rem;
-  height: 32rem;
-  background: radial-gradient(closest-side, rgba(91, 140, 255, 0.22), transparent);
-}
-.site-bg-glow-2 {
-  top: 4rem;
-  right: -14rem;
-  width: 40rem;
-  height: 30rem;
-  background: radial-gradient(closest-side, rgba(124, 108, 255, 0.16), transparent);
-  animation-duration: 34s;
-  animation-delay: -12s;
+  background-size: 96px 96px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
 }
 .site-bg-noise {
   position: absolute;
-  inset: 0;
-  opacity: 0.045;
+  inset: -10%;
+  opacity: 0.05;
+  animation: grain 9s steps(9) infinite;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-@keyframes glow-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(4rem, 3rem, 0) scale(1.12);
-  }
+
+/* ---------- Layout primitives ---------- */
+
+/* Page column with hairline rails down both sides (the visible Swiss grid). */
+.frame {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  border-inline: 1px solid var(--line);
 }
 
-/* ---------- Utilities ---------- */
-
-.text-gradient {
-  background: linear-gradient(92deg, #dbe6ff 0%, var(--accent) 45%, var(--accent-2) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Crosshair marker at grid intersections. */
+.cross {
+  position: relative;
+}
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+.cross::before {
+  width: 11px;
+  height: 1px;
+  top: -1px;
+  left: -6px;
+}
+.cross::after {
+  width: 1px;
+  height: 11px;
+  top: -6px;
+  left: -1px;
 }
 
-/* Frosted surface: header when scrolled, hero visual, mobile menu */
-.glass {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
-  border: 1px solid var(--line);
+/* Monospace metadata label */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-/* Standard panel */
+/* Big section numeral */
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+/* Cells that share borders in a grid (set border-t/border-l on the grid) */
+.cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cell-hover {
+  transition: background-color 0.3s ease;
+}
+.cell-hover:hover {
+  background: var(--surface-2);
+}
+
+/* Panel: hairline box, no shadow */
 .panel {
-  background: color-mix(in oklab, var(--surface) 92%, transparent);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  background: var(--surface);
 }
 .panel-hover {
   transition:
     border-color 0.3s ease,
-    transform 0.4s var(--ease-out-expo),
-    box-shadow 0.4s ease;
+    background-color 0.3s ease;
 }
 .panel-hover:hover {
-  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
-  transform: translateY(-2px);
-  box-shadow:
-    0 24px 48px -24px rgba(0, 0, 0, 0.7),
-    0 0 0 1px color-mix(in oklab, var(--accent) 18%, transparent),
-    0 0 40px -12px color-mix(in oklab, var(--accent) 35%, transparent);
+  border-color: var(--line-strong);
+  background: var(--surface-2);
 }
 
-/* Buttons */
+/* Buttons: square, typographic */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.5rem;
-  padding: 0.8rem 1.25rem;
-  font-weight: 500;
-  font-size: 0.95rem;
-  line-height: 1;
-  transition:
-    transform 0.3s var(--ease-out-expo),
-    box-shadow 0.3s ease,
-    border-color 0.3s ease,
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-.btn-primary {
-  color: var(--on-accent);
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.12) inset,
-    0 10px 30px -10px color-mix(in oklab, var(--accent) 70%, transparent);
-}
-.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.16) inset,
-    0 14px 36px -10px color-mix(in oklab, var(--accent) 85%, transparent);
-}
-.btn-secondary {
-  color: var(--fg);
-  border: 1px solid var(--line-strong);
-  background: color-mix(in oklab, var(--surface) 70%, transparent);
-}
-.btn-secondary:hover {
-  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
-  color: #fff;
-  transform: translateY(-1px);
-}
-.btn:disabled {
-  opacity: 0.6;
-  transform: none;
-}
-
-/* Eyebrow label above section headings */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
   gap: 0.6rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  border: 1px solid var(--fg);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
 }
-.eyebrow::before {
-  content: "";
-  width: 1.5rem;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
+.btn-primary {
+  background: var(--fg);
+  color: var(--canvas);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+.btn-secondary:hover {
+  border-color: var(--fg);
+}
+.btn:disabled {
+  opacity: 0.5;
 }
 
-/* Thin divider that fades at both ends */
-.hairline {
+/* Text links: underline draws in from the left */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size 0.35s var(--ease-out-expo);
+}
+.link:hover {
+  background-size: 100% 1px;
+}
+
+/* Underline-only inputs (editorial form) */
+.field {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.75rem 0;
+  color: var(--fg);
+  transition: border-color 0.25s ease;
+}
+.field::placeholder {
+  color: color-mix(in oklab, var(--muted) 70%, transparent);
+}
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--fg);
+}
+
+/* Hairline rule */
+.rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  background: var(--line);
 }
 
 /* Scroll reveal: elements with data-reveal fade/slide in once visible */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
   transition:
-    opacity 0.8s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo);
+    opacity 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
   transition-delay: var(--delay, 0ms);
 }
 [data-reveal].is-visible {
@@ -267,7 +278,7 @@ body {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -275,53 +286,50 @@ body {
   }
 }
 .animate-fade-up {
-  animation: fade-up 0.9s var(--ease-out-expo) both;
-  animation-delay: var(--delay, 0ms);
+  animation: fade-up 0.8s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro) + var(--delay, 0ms));
 }
 
-@keyframes pulse-dot {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in oklab, #34d399 60%, transparent);
-  }
-  70% {
-    box-shadow: 0 0 0 8px transparent;
-  }
+/* Masked line reveal: wrapper clips, inner line rises into place */
+.mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
-.pulse-dot {
-  background: #34d399;
-  animation: pulse-dot 2.2s ease-out infinite;
+.mask-in {
+  display: block;
+  transform: translateY(110%);
+}
+.animate-rise .mask-in {
+  animation: rise 1s var(--ease-out-expo) both;
+  animation-delay: calc(var(--intro) + var(--delay, 0ms));
+}
+[data-reveal] .mask-in {
+  transition: transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--delay, 0ms);
+}
+[data-reveal].is-visible .mask-in {
+  transform: none;
+}
+@keyframes rise {
+  to {
+    transform: none;
+  }
 }
 
-/* Mouse tilt wrapper for the hero visual (transform set by Tilt.tsx) */
-.tilt {
-  transform-style: preserve-3d;
-  transition: transform 0.7s var(--ease-out-expo);
-  will-change: transform;
-}
-.tilt.is-tilting {
-  transition: transform 0.15s ease-out;
-}
-
-/* Hero visual: slow vertical drift for the floating labels */
-@keyframes float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, var(--z, 0px));
-  }
+@keyframes blink {
   50% {
-    transform: translate3d(0, -8px, var(--z, 0px));
+    opacity: 0;
   }
 }
-.float {
-  animation: float 7s ease-in-out infinite;
-  animation-delay: var(--delay, 0ms);
+.blink {
+  animation: blink 1.4s steps(1) infinite;
 }
 
 /* Hero visual: bars grow in once */
 @keyframes bar-grow {
   from {
-    transform: scaleY(0.15);
+    transform: scaleY(0.1);
   }
   to {
     transform: scaleY(1);
@@ -333,27 +341,452 @@ body {
   animation-delay: var(--delay, 0ms);
 }
 
-/* Mobile navigation panel: near-opaque so page content never bleeds through */
-.mobile-nav {
-  background: color-mix(in oklab, var(--canvas) 96%, transparent);
+/* ---------- Effects ---------- */
+
+/* Grain drifts in coarse steps */
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  11% { transform: translate(-3%, 2%); }
+  22% { transform: translate(2%, -4%); }
+  33% { transform: translate(-4%, 3%); }
+  44% { transform: translate(3%, 1%); }
+  55% { transform: translate(-1%, -3%); }
+  66% { transform: translate(4%, -1%); }
+  77% { transform: translate(-2%, 4%); }
+  88% { transform: translate(1%, -2%); }
+}
+
+/* Scroll progress line: CSS scroll-driven, no JS; hidden where unsupported */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Intro curtain: mono counter 00→100, then the panel lifts. Once per tab session. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background: var(--canvas);
+  pointer-events: none;
+  animation: intro-out 0.7s var(--ease-out-expo) 1.05s both;
+}
+html[data-intro="done"] .intro {
+  display: none;
+}
+.intro-count {
+  --n: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(5rem, 16vw, 12rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  counter-reset: n var(--n);
+  animation: count 0.9s steps(25) 0.1s both;
+}
+.intro-count::after {
+  content: counter(n, decimal-leading-zero);
+}
+.intro-bar {
+  height: 1px;
+  background: var(--fg);
+  transform-origin: 0 50%;
+  animation: grow 0.9s var(--ease-out-expo) 0.1s both;
+}
+@keyframes count {
+  to {
+    --n: 100;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes intro-out {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* Kinetic headline: letters carry their own stagger; weight follows the pointer */
+.k-letter {
+  display: inline-block; /* beats .mask-in's display: block so letters sit on one line */
+  transition: font-variation-settings 0.25s ease;
+}
+/* Over the first 600px of page scroll the two lines drift apart and the name opens its tracking */
+.k-shift-l {
+  display: block;
+}
+@supports (animation-timeline: scroll()) {
+  .k-shift-l,
+  .k-shift-r {
+    animation-timeline: scroll(root);
+    animation-range: 0px 600px;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+  .k-shift-l {
+    animation-name: shift-l;
+  }
+  .k-shift-r {
+    animation-name: shift-r;
+  }
+}
+@keyframes shift-l {
+  to {
+    transform: translateX(-6%);
+    letter-spacing: -0.01em;
+    opacity: 0.25;
+  }
+}
+@keyframes shift-r {
+  to {
+    transform: translateX(6%);
+    opacity: 0.25;
+  }
+}
+
+/* Scroll hint: a short vertical line that pulses */
+.hint {
+  width: 1px;
+  height: 2.5rem;
+  background: var(--fg);
+  transform-origin: top;
+  animation: hint 2s ease-in-out infinite;
+}
+@keyframes hint {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* Mono ticker between hero and about; pauses on hover */
+.ticker {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 48s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Words brighten one by one as the paragraph scrolls into view (CSS scroll timeline) */
+.words .w {
+  color: var(--fg);
+}
+@supports (animation-timeline: view()) {
+  .words .w {
+    animation: word-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(15% + var(--i) * 1.1%) cover calc(28% + var(--i) * 1.1%);
+  }
+}
+@keyframes word-in {
+  from {
+    color: color-mix(in oklab, var(--muted) 28%, transparent);
+  }
+  to {
+    color: var(--fg);
+  }
+}
+
+/* Project covers: wipe in from the bottom as they enter; greyscale until hovered */
+@supports (animation-timeline: view()) {
+  .wipe {
+    animation: wipe linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (hover: hover) {
+  .desat {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.7s ease;
+  }
+  .group:hover .desat {
+    filter: grayscale(0) contrast(1);
+  }
+}
+
+/* Nav label swap: text slides up to reveal its duplicate */
+.swap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+.swap > span {
+  display: block;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.swap > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  color: var(--fg);
+}
+.swap:hover > span:first-child {
+  transform: translateY(-100%);
+}
+.swap:hover > span + span {
+  transform: none;
+}
+
+/* Magnetic wrapper (transform set by Magnetic.tsx) */
+.magnetic {
+  display: inline-block;
+  transition: transform 0.6s var(--ease-out-expo);
+  will-change: transform;
+}
+.magnetic.is-near {
+  transition: transform 0.15s ease-out;
+}
+
+/* Cursor follower: square ring that grows on interactive elements and fills with a label */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.cursor::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--fg);
+  transform: translate(-50%, -50%);
   transition:
-    opacity 0.3s ease,
-    transform 0.4s var(--ease-out-expo),
-    visibility 0s linear 0.4s;
+    width 0.3s var(--ease-out-expo),
+    height 0.3s var(--ease-out-expo),
+    background-color 0.3s ease;
+}
+.cursor[data-state="hover"]::before {
+  width: 36px;
+  height: 36px;
+}
+.cursor[data-state="label"]::before {
+  width: 72px;
+  height: 72px;
+  background: var(--fg);
+}
+.cursor span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--canvas);
+  opacity: 0;
+  transition: opacity 0.2s ease 0.1s;
+}
+.cursor[data-state="label"] span {
+  opacity: 1;
+}
+
+/* Hero dot field (canvas, colour via currentColor) */
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: var(--fg);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Pointer spotlight across the whole page (coordinates set by Cursor.tsx) */
+.site-bg-spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), rgba(61, 123, 255, 0.07), transparent 65%);
+  transition: opacity 0.4s ease;
+}
+
+/* Browser-window mockup */
+.window {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.window-bar > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.window-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.window-dots i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--line-strong);
+}
+.group:hover .window-dots i:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Sticky horizontal showcase. Default (narrow screens / no scroll timelines): slides stack. */
+.showcase-track {
+  display: grid;
+}
+.showcase-slide {
+  border-bottom: 1px solid var(--line);
+}
+.showcase-slide:last-child {
+  border-bottom: 0;
+}
+.showcase-progress {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) {
+    .showcase {
+      height: calc(var(--n) * 100vh);
+      view-timeline-name: --showcase;
+    }
+    .showcase-sticky {
+      position: sticky;
+      top: 3.5rem;
+      height: calc(100vh - 3.5rem);
+      overflow: hidden;
+    }
+    .showcase-track {
+      display: flex;
+      height: calc(100% - 3rem);
+      animation: showcase-slide linear both;
+      animation-timeline: --showcase;
+      animation-range: contain 0% contain 100%;
+    }
+    .showcase-slide {
+      flex: 0 0 100%;
+      height: 100%;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+    .showcase-progress {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      height: 3rem;
+      padding-inline: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .showcase-progress-track {
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .showcase-progress-bar {
+      display: block;
+      height: 1px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      animation: grow-x linear both;
+      animation-timeline: --showcase;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@keyframes showcase-slide {
+  to {
+    transform: translateX(var(--shift, 0%));
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Mobile navigation panel */
+.mobile-nav {
+  background: var(--canvas);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-out-expo),
+    visibility 0s linear 0.35s;
 }
 .mobile-nav[data-open="true"] {
   transition:
-    opacity 0.3s ease,
-    transform 0.4s var(--ease-out-expo),
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-out-expo),
     visibility 0s;
 }
 
-/* Project cover image zoom */
+/* Project cover zoom */
 .cover-zoom {
   transition: transform 0.9s var(--ease-out-expo);
 }
 .group:hover .cover-zoom {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -366,17 +799,65 @@ body {
     transition: none;
   }
   .animate-fade-up,
-  .pulse-dot,
-  .float,
+  .animate-rise .mask-in,
   .bar,
-  .site-bg-glow {
+  .blink,
+  .site-bg-noise,
+  .progress,
+  .hint,
+  .ticker-track,
+  .words .w,
+  .wipe,
+  .k-shift-l,
+  .k-shift-r,
+  .showcase-track,
+  .showcase-progress-bar {
     animation: none;
   }
-  .tilt,
+  .showcase {
+    height: auto;
+  }
+  .showcase-sticky {
+    position: static;
+    height: auto;
+  }
+  .showcase-track {
+    display: grid;
+    height: auto;
+  }
+  .showcase-slide {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .showcase-progress {
+    display: none;
+  }
+  .site-bg-spot {
+    display: none;
+  }
+  .mask-in {
+    transform: none;
+  }
+  .intro,
+  .cursor {
+    display: none;
+  }
+  .desat {
+    filter: none;
+  }
+  :root {
+    --intro: 0ms;
+  }
   .panel-hover,
+  .cell-hover,
   .cover-zoom,
   .mobile-nav,
-  .btn {
+  .btn,
+  .link,
+  .swap > span,
+  .magnetic,
+  .k-letter,
+  [data-reveal] .mask-in {
     transition: none;
   }
   .group:hover .cover-zoom {

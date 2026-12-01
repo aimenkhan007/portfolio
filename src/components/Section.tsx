@@ -3,28 +3,39 @@ import Reveal from "./Reveal";
 
 type Props = {
   id: string;
-  eyebrow: string;
+  /* Two-digit index, e.g. "01". */
+  index: string;
+  /* Short mono label, e.g. "About". */
+  label: string;
   title: string;
   lead?: string;
   children: ReactNode;
-  className?: string;
-  /* Put the lead beside the heading on wide screens (default: below it). */
-  split?: boolean;
+  /* Remove the inner padding so children can draw their own shared-border grid. */
+  flush?: boolean;
 };
 
-/* Standard page section: eyebrow, heading, optional lead, content. */
-export default function Section({ id, eyebrow, title, lead, children, className = "", split = false }: Props) {
+/*
+  Section = full-width hairline rule, then a 12-column editorial header:
+  index + label on the left, heading (and lead) on the right. Children sit
+  inside the framed column.
+*/
+export default function Section({ id, index, label, title, lead, children, flush = false }: Props) {
   return (
-    <section id={id} className={`scroll-mt-24 py-24 sm:py-32 ${className}`}>
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <Reveal className={`mb-14 ${split ? "grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end" : "max-w-2xl"}`}>
-          <div>
-            <p className="eyebrow mb-4">{eyebrow}</p>
-            <h2 className="text-3xl font-semibold tracking-[-0.02em] text-fg sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">{title}</h2>
+    <section id={id} className="scroll-mt-16 border-t border-line">
+      <div className="frame">
+        <Reveal className="cross grid gap-6 px-5 pt-10 pb-12 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pt-14 lg:pb-16">
+          <div className="flex items-start gap-4 lg:col-span-4">
+            <span className="index">({index})</span>
+            <span className="label pt-px">{label}</span>
           </div>
-          {lead && <p className={`text-lg text-muted ${split ? "lg:pb-1" : "mt-5"}`}>{lead}</p>}
+          <div className="lg:col-span-8">
+            <h2 className="mask max-w-3xl text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl lg:text-[3rem] lg:leading-[1.05]">
+              <span className="mask-in">{title}</span>
+            </h2>
+            {lead && <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{lead}</p>}
+          </div>
         </Reveal>
-        {children}
+        <div className={flush ? "" : "px-5 pb-20 sm:px-8 lg:pb-28"}>{children}</div>
       </div>
     </section>
   );

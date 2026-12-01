@@ -1,16 +1,21 @@
 import Section from "./Section";
+import Showcase from "./Showcase";
 import ProjectsGrid from "./ProjectsGrid";
 
 export default function Projects() {
   return (
     <Section
       id="work"
-      eyebrow="03 — Selected work"
+      index="03"
+      label="Selected work"
       title="Products I've shipped and systems I've built."
-      lead="Live websites in production, plus the software, SaaS and mobile app projects delivered through Digital X. Filter by type."
-      split
+      lead="Three live products first, then the software, SaaS and mobile app platforms delivered through Digital X."
+      flush
     >
-      <ProjectsGrid />
+      <Showcase />
+      <div className="border-t border-line px-5 pt-14 pb-20 sm:px-8 lg:pb-28">
+        <ProjectsGrid />
+      </div>
     </Section>
   );
 }

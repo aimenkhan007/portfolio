@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, site } from "@/data/profile";
+import Intro from "@/components/Intro";
+import Cursor from "@/components/Cursor";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -28,25 +30,35 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Plays the intro curtain once per tab session: marks <html data-intro="done"> before first paint on later loads. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('intro'))document.documentElement.dataset.intro='done';else sessionStorage.setItem('intro','1')}catch(e){}",
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
+        <Intro />
+        <div className="progress" aria-hidden="true" />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-fg focus:text-canvas focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest focus:px-3 focus:py-2"
         >
           Skip to content
         </a>
 
-        {/* Atmospheric background: grid, radial lighting, two slow glows and grain */}
+        {/* Background: flat canvas, faint grid fading out, grain */}
         <div className="site-bg" aria-hidden="true">
           <div className="site-bg-grid" />
-          <div className="site-bg-light" />
-          <div className="site-bg-glow site-bg-glow-1" />
-          <div className="site-bg-glow site-bg-glow-2" />
+          <div className="site-bg-spot" />
           <div className="site-bg-noise" />
         </div>
 
         {children}
+        <Cursor />
       </body>
     </html>
   );

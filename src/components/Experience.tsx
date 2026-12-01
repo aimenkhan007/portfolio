@@ -2,29 +2,30 @@ import { experience } from "@/data/profile";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
+/* Editorial table: period | role + company | summary + bullets. */
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="04 — Experience" title="Where I've worked.">
-      <ol className="relative">
-        {/* Vertical line through the timeline nodes */}
-        <span className="absolute top-2 bottom-2 left-[5px] w-px bg-line md:left-[calc(11rem+5px)]" aria-hidden="true" />
-
+    <Section id="experience" index="04" label="Experience" title="Where I've worked." flush>
+      <ol className="border-t border-line">
         {experience.map((job, i) => (
-          <Reveal as="li" key={`${job.company}-${job.period}`} delay={i * 90} className="relative grid gap-4 pb-12 pl-8 last:pb-0 md:grid-cols-[11rem_1fr] md:gap-8 md:pl-0">
-            <span
-              className="absolute top-1.5 left-0 size-[11px] rounded-full border-2 border-canvas bg-accent shadow-[0_0_0_3px_color-mix(in_oklab,var(--accent)_25%,transparent)] md:left-[11rem]"
-              aria-hidden="true"
-            />
-            <p className="font-mono text-xs leading-6 tracking-wide text-accent uppercase md:text-right md:pr-8">{job.period}</p>
-
-            <div className="panel rounded-xl p-6 sm:p-7">
-              <h3 className="text-xl font-semibold tracking-tight text-fg">{job.role}</h3>
-              <p className="mt-1 text-sm text-muted">{job.company}</p>
-              <p className="mt-4 text-muted">{job.summary}</p>
-              <ul className="mt-4 space-y-2 text-sm text-muted">
+          <Reveal
+            as="li"
+            key={`${job.company}-${job.period}`}
+            delay={i * 90}
+            className="grid gap-4 border-b border-line px-5 py-8 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-10"
+          >
+            <div className="flex items-start gap-4 lg:col-span-4">
+              <span className="index">({String(i + 1).padStart(2, "0")})</span>
+              <p className="font-mono text-xs tracking-[0.08em] text-fg uppercase">{job.period}</p>
+            </div>
+            <div className="lg:col-span-8">
+              <h3 className="text-xl font-medium tracking-tight text-fg sm:text-2xl">{job.role}</h3>
+              <p className="label mt-2">{job.company}</p>
+              <p className="mt-5 max-w-2xl text-muted">{job.summary}</p>
+              <ul className="mt-5 max-w-2xl space-y-2 text-sm text-muted">
                 {job.bullets.map((b) => (
                   <li key={b} className="flex gap-3">
-                    <span className="mt-2 size-1 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+                    <span className="mt-2 size-1 shrink-0 bg-accent" aria-hidden="true" />
                     <span>{b}</span>
                   </li>
                 ))}

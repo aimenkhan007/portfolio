@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cta, nav, profile } from "@/data/profile";
-import { ArrowRightIcon, CloseIcon, MenuIcon } from "./Icons";
+import { CloseIcon, MenuIcon } from "./Icons";
+import Magnetic from "./Magnetic";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -25,8 +26,7 @@ export default function Header() {
       .map((item) => document.getElementById(item.href.slice(1)))
       .filter((el): el is HTMLElement => el !== null);
     const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
     );
     sections.forEach((s) => io.observe(s));
@@ -56,67 +56,50 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
-          scrolled || open
-            ? "glass rounded-none border-x-0 border-t-0"
-            : "border-b border-transparent bg-transparent"
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+          scrolled || open ? "border-line bg-canvas/95" : "border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-          <Link
-            href="#top"
-            className="flex items-center gap-3 font-semibold text-fg"
-            aria-label="Back to top"
-          >
+        <div className="frame flex h-14 items-center justify-between border-y-0 px-5 sm:px-8">
+          <Link href="#top" className="flex items-center gap-3 text-sm font-medium text-fg" aria-label="Back to top">
             {profile.avatar ? (
-              <Image
-                src={profile.avatar}
-                alt=""
-                width={64}
-                height={64}
-                className="size-8 rounded-full object-cover ring-1 ring-line-strong"
-              />
+              <Image src={profile.avatar} alt="" width={64} height={64} className="size-7 object-cover grayscale" />
             ) : (
-              <span className="grid size-8 place-items-center rounded-md bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-white">
-                {profile.initials}
-              </span>
+              <span className="grid size-7 place-items-center bg-fg font-mono text-xs font-bold text-canvas">{profile.initials}</span>
             )}
             <span className="tracking-tight">{profile.name}</span>
+            <span className="label hidden lg:inline">/ {profile.role}</span>
           </Link>
 
-          <nav
-            className="hidden items-center gap-1 md:flex"
-            aria-label="Primary"
-          >
-            {nav.map((item) => {
+          <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+            {nav.map((item, i) => {
               const isActive = active === item.href.slice(1);
               return (
                 <a
                   key={item.href}
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative rounded-md px-3 py-2 text-sm transition-colors after:absolute after:inset-x-3 after:-bottom-px after:h-px after:bg-accent after:transition-opacity ${
-                    isActive
-                      ? "text-fg after:opacity-100"
-                      : "text-muted after:opacity-0 hover:text-fg"
-                  }`}
+                  className={`label py-2 transition-colors hover:text-fg ${isActive ? "text-fg" : ""}`}
                 >
-                  {item.label}
+                  <span className={`mr-1.5 ${isActive ? "text-accent" : "text-line-strong"}`}>0{i + 1}</span>
+                  <span className="swap">
+                    <span>{item.label}</span>
+                    <span aria-hidden="true">{item.label}</span>
+                  </span>
                 </a>
               );
             })}
-            <a
-              href="#contact"
-              className="btn btn-primary ml-3 px-4 py-2.5 text-sm"
-            >
-              {cta.nav}
-            </a>
+            <Magnetic className="ml-2">
+              <a href="#contact" className="btn btn-primary h-9 px-4">
+                {cta.nav}
+              </a>
+            </Magnetic>
           </nav>
 
           <button
             ref={toggleRef}
             type="button"
-            className="grid size-10 place-items-center rounded-md text-fg md:hidden"
+            className="grid size-10 place-items-center text-fg md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -127,42 +110,31 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile menu: a sibling of the header, not a child, because the header's
-          backdrop-filter would otherwise become this fixed panel's containing block. */}
+      {/* Mobile menu: a sibling of the header so the header can never become its containing block. */}
       <div
         id="mobile-nav"
         data-open={open}
         inert={!open}
-        className={`mobile-nav glass fixed inset-x-0 top-16 bottom-0 z-40 rounded-none border-x-0 border-b-0 md:hidden ${
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0"
+        className={`mobile-nav fixed inset-x-0 top-14 bottom-0 z-40 md:hidden ${
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
-        <nav
-          className="mx-auto flex h-full max-w-6xl flex-col px-5 py-6"
-          aria-label="Mobile"
-        >
+        <nav className="frame flex h-full flex-col border-y-0 px-5 py-4" aria-label="Mobile">
           {nav.map((item, i) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-b border-line py-4 text-lg text-fg transition-colors hover:text-accent"
-              style={{ transitionDelay: `${i * 30}ms` }}
+              className="flex items-baseline gap-4 border-b border-line py-5 text-2xl font-medium tracking-tight text-fg"
             >
+              <span className="index">0{i + 1}</span>
               {item.label}
-              <ArrowRightIcon className="text-muted" width={18} height={18} />
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="btn btn-primary mt-8 w-full py-3.5"
-          >
+          <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-8 w-full">
             {cta.nav}
           </a>
-          <p className="mt-auto pt-8 font-mono text-xs text-muted">
+          <p className="label mt-auto pt-8">
             {profile.email} · {profile.location} · {profile.workMode}
           </p>
         </nav>

@@ -6,14 +6,14 @@ Personal portfolio site for **Aimen Khan, full-stack developer** (web, mobile ap
 
 - **Next.js 16** (App Router, `cacheComponents` on) + **TypeScript** + **Tailwind CSS v4** (config lives in `src/app/globals.css`, no tailwind.config).
 - Fonts: Geist Sans + Geist Mono via `next/font`.
-- One page (`src/app/page.tsx`) made of sections: Header, Hero, About, Capabilities, Projects, Experience, Approach, Skills, Contact, Footer.
-- Client components only where needed: `Header` (menu, scroll + active-section state), `Tilt` (mouse tilt for the hero visual), `ProjectsGrid` (filter tabs), `Contact` (form), `Reveal` (scroll-reveal observer). Everything else is server-rendered.
+- One page (`src/app/page.tsx`) made of sections: Header, Hero, About, Capabilities, Projects, Experience, Skills, Contact, Footer.
+- Client components only where needed: `Header`, `ProjectsGrid`, `Contact`, `Reveal`, and the small effect components `Cursor`, `Magnetic`, `Clock`, `CountUp`, `Scramble`. Everything else is server-rendered.
 - Hosting: **Vercel free tier**, free `*.vercel.app` domain. Every push to `main` redeploys.
 
 ## Content rules
 
 - **All copy lives in `src/data/profile.ts`**: profile (name, role, email, phone, WhatsApp, LinkedIn, location), nav, about, skills, marquee, projects, experience, contact, site metadata. Components never hardcode text.
-- `capabilities` and `approach` arrays feed the "What I build" and "How I work" sections; `cta` holds button labels. Hero proof numbers are computed from `projects`, never typed by hand.
+- `capabilities` feeds the "What I build" section; `cta` holds button labels. (A "How I work" section and a "Tools & Practices" skills group existed briefly and were removed at the owner's request on 30 Nov 2026.) Hero proof numbers are computed from `projects`, never typed by hand.
 - Projects have a `kind` (`web` | `software` | `app`) that drives the filter tabs, a `badge` ("Live" or "Via Digital X"), an optional `live` URL and an optional `more` link. Covers are in `public/projects/` (1200px JPEGs).
 - The three live sites are real: eshaorganics.com (WordPress/WooCommerce), kissankidukan.com (Flutter web + Firebase), digitalx-ai.com (Astro). The nine software/SaaS/app entries are the concept showcase projects from the Digital X portfolio and link to `digitalx-ai.com/portfolio/<slug>`.
 - **No GitHub links anywhere on the site** (owner's choice). Socials are LinkedIn, email and WhatsApp only.
@@ -23,15 +23,18 @@ Personal portfolio site for **Aimen Khan, full-stack developer** (web, mobile ap
 
 ## Design
 
-- **Single dark theme, no toggle** (owner's redesign brief, 30 Nov 2026). Deep navy canvas `#070a12`, electric blue `--accent` + indigo `--accent-2`, violet only as a faint tint. All tokens are CSS variables at the top of `globals.css`; use the Tailwind classes they generate (`bg-canvas`, `bg-surface`, `text-fg`, `text-muted`, `bg-accent`, `border-line`…), never raw hex in components.
-- **Background**: one fixed `.site-bg` layer in `layout.tsx` (faint grid, radial lighting, two slow-drifting glows, SVG grain). Sections have no backgrounds of their own.
-- **Surfaces**: `.panel` (solid card) + `.panel-hover` (border illumination, 2px lift, soft glow). `.glass` only on the header when scrolled, the hero visual and the mobile menu. Buttons: `.btn .btn-primary` (gradient) / `.btn .btn-secondary` (outline).
-- **Section pattern**: `Section.tsx` renders `.eyebrow` ("0N — Label"), heading and optional lead (`split` puts the lead beside the heading). Order on the page: Hero, About (`#about`), Capabilities (`#capabilities`), Work (`#work`), Experience, Approach (`#approach`), Skills, Contact.
-- **Hero visual** is `HeroVisual.tsx`: an abstract engineering window (API route code, throughput bars, deploy/test tiles, pipeline row) with floating stack labels, wrapped in `Tilt` (max 4°). No avatar card, orb or cube in the hero. The portrait appears only in the header and the About card.
-- **Projects** (`ProjectsGrid.tsx`): first card is full-width featured, next two half-width, the rest thirds. Hover = image scale + border glow + arrow nudge. No 3D tilt on cards.
-- **Motion**: hero uses `animate-fade-up`; everything below the fold is wrapped in `<Reveal as="li" delay={i * 70}>` (`Reveal.tsx`, a client component that owns the `is-visible` class via state). Never add `is-visible` or `data-reveal` from outside React: an earlier global observer mutated server HTML before Suspense boundaries hydrated and caused hydration mismatches. Cards rendered by client-side filtering use `animate-fade-up`. Everything respects `prefers-reduced-motion`.
-- Header highlights the active section with an IntersectionObserver; mobile menu is a full-height panel toggled with `inert`.
+- **Aesthetic: editorial Swiss minimalism + developer brutalism** (owner's request, 30 Nov 2026). Single dark neutral theme, no toggle. Near-black canvas `#0a0a0a`, warm off-white type, one blue accent `--accent`. **No shadows, glows, blur, gradients or rounded corners.** Hairline rules do all the structure; metadata is monospace uppercase.
+- Tokens are CSS variables at the top of `globals.css`; use the Tailwind classes they generate (`bg-canvas`, `bg-surface`, `text-fg`, `text-muted`, `bg-accent`, `border-line`, `border-line-strong`), never raw hex in components.
+- **Primitives** (`globals.css`): `.frame` (76rem column with hairline rails on both sides, every section uses it), `.cross` (crosshair at a grid corner), `.label` (mono uppercase meta), `.index` (accent mono numeral like `(01)`), `.cell` + `.cell-hover` (shared-border grid cells), `.panel`, `.btn .btn-primary/.btn-secondary` (square, mono uppercase; primary = off-white fill, hover accent), `.link` (underline draws in), `.field` (underline-only inputs), `.rule`.
+- **Section pattern**: `Section.tsx` takes `index`, `label`, `title`, `lead`, optional `flush`. Full-width top rule, then a 12-col header: `(0N) Label` on the left 4 cols, heading + lead on the right 8. `flush` lets children draw their own shared-border grid edge to edge. Page order: Hero, About, Capabilities, Work, Experience, Skills, Contact.
+- **Hero**: meta rail (status / location / local time) → giant name + role. The name is `KineticName` (letters stagger out of the mask, weight follows the pointer via Geist's variable `wght`); the second line is `RoleCycle` over `profile.heroLines` (first entry is the real title, server-rendered). Over the first 600px of page scroll both lines drift apart and fade (`.k-shift-l/.k-shift-r`, `scroll(root)` timeline) → statement + CTAs (5 cols) beside `HeroVisual` (7 cols) → proof row of four bordered cells computed from `projects`. `HeroVisual.tsx` is a hairline "editor window" (code, bars, pipeline, stack labels), static, no tilt or floating chips. The portrait (greyscale, square) appears only in the header and the About card.
+- **Projects**: `Showcase.tsx` shows the live products (`projects` with a `live` URL) as a sticky horizontal scroller on ≥1024px with scroll-timeline support (named view timeline `--showcase`, `--n` slides, progress bar); elsewhere the slides stack. `ProjectsGrid.tsx` lists the non-live Digital X projects in a 3-col shared-hairline grid with Software/Apps filters, numbering continuing after the live ones. Every cover sits in a `.window` browser mockup (mono hostname bar). Hover = slight zoom, colour in, first window dot turns accent.
+- **Background**: `HeroField.tsx` canvas (dot matrix that brightens/bends near the pointer with a scanline sweep, hero only, paused off-screen) and `.site-bg-spot` (accent radial that follows `--mx/--my` set by `Cursor.tsx`).
+- **Capabilities**: numbered `.cell` grid with shared borders, no icons. **Experience / Skills**: editorial table rows (index + period/category on the left, content on the right).
+- **Motion**: hero uses `animate-fade-up`; everything below the fold is wrapped in `<Reveal as="li" delay={i * 60}>` (`Reveal.tsx`, a client component that owns the `is-visible` class via state). Never add `is-visible` or `data-reveal` from outside React: an earlier global observer mutated server HTML before Suspense boundaries hydrated and caused hydration mismatches. Cards rendered by client-side filtering use `animate-fade-up`. Everything respects `prefers-reduced-motion`.
+- Header: mono numbered nav with active-section highlight (IntersectionObserver); mobile menu is a sibling panel toggled with `inert`, page behind made inert while open.
 - Don't call `new Date()` inside a component render: with `cacheComponents` the prerender fails. Compute at module scope (see `Footer.tsx`).
+- `next dev` does not reliably pick up edits to `globals.css`; restart it after changing that file.
 
 ## Contact form
 
