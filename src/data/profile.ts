@@ -9,6 +9,8 @@ export const profile = {
   /* Profile photo in public/. Set to null to fall back to the initials badge. */
   avatar: null as string | null,
   role: "Full-Stack Software Developer",
+  /* Shown in the footer as "Build …". A fixed date chosen by the owner, not the deploy date. */
+  built: "03 Mar 2026",
   /* Short descriptor used in the footer and social previews. */
   descriptor: "Full-stack software developer building web applications, SaaS platforms, business systems and mobile apps.",
   tagline: "I turn business ideas into working software.",

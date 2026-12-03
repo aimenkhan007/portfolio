@@ -33,7 +33,7 @@ Personal portfolio site for **Aimen Khan, full-stack developer** (web, mobile ap
 - **Capabilities**: numbered `.cell` grid with shared borders, no icons. **Experience / Skills**: editorial table rows (index + period/category on the left, content on the right).
 - **Motion**: hero uses `animate-fade-up`; everything below the fold is wrapped in `<Reveal as="li" delay={i * 60}>` (`Reveal.tsx`, a client component that owns the `is-visible` class via state). Never add `is-visible` or `data-reveal` from outside React: an earlier global observer mutated server HTML before Suspense boundaries hydrated and caused hydration mismatches. Cards rendered by client-side filtering use `animate-fade-up`. Everything respects `prefers-reduced-motion`.
 - Header: mono numbered nav with active-section highlight (IntersectionObserver); mobile menu is a sibling panel toggled with `inert`, page behind made inert while open.
-- Don't call `new Date()` inside a component render: with `cacheComponents` the prerender fails. Compute at module scope (see `Footer.tsx`).
+- Don't call `new Date()` inside a component render: with `cacheComponents` the prerender fails. Compute at module scope (see `Footer.tsx`). The footer's "Build" stamp is the fixed `profile.built` string (owner's choice, 03 Mar 2026), not the deploy date.
 - `next dev` does not reliably pick up edits to `globals.css`; restart it after changing that file.
 
 ## Contact form

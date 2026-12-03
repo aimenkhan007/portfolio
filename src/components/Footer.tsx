@@ -2,7 +2,6 @@ import { nav, profile } from "@/data/profile";
 
 /* Evaluated once at build time, so the prerender stays static. */
 const year = new Date().getFullYear();
-const built = new Date().toISOString().slice(0, 10);
 
 export default function Footer() {
   return (
@@ -49,7 +48,7 @@ export default function Footer() {
         <div className="label flex flex-col gap-2 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>© {year} {profile.name}. All rights reserved.</p>
           <p>
-            Next.js · Vercel · Build {built}
+            Next.js · Vercel · Build {profile.built}
           </p>
         </div>
       </div>
