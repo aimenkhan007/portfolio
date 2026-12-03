@@ -4,7 +4,7 @@ Personal portfolio site. Next.js 16 (App Router) + TypeScript + Tailwind CSS v4,
 
 ## Edit content
 
-Everything on the page comes from **`src/data/profile.ts`**: name, intro, skills, projects, experience, links. Change the text there and the site updates. Search for `TODO` to find the placeholders.
+Everything on the page comes from **`src/data/profile.ts`**: name, intro, skills, projects, experience, links. Change the text there and the site updates.
 
 - Add a screenshot for a project: put the image in `public/projects/` and set `image: "/projects/name.png"` on that project.
 - Add a résumé: put `resume.pdf` in `public/` and set `resumeUrl: "/resume.pdf"`.

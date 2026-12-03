@@ -32,17 +32,16 @@ export default function KineticName({ text, baseDelay = 60 }: { text: string; ba
   }
 
   return (
-    <span ref={ref} className="mask k-shift-l" onMouseMove={onMove} onMouseLeave={onLeave} aria-label={text}>
-      {text.split("").map((ch, i) => (
-        <span
-          key={i}
-          aria-hidden="true"
-          className="k-letter mask-in inline-block"
-          style={{ "--delay": `${baseDelay + i * 35}ms` } as React.CSSProperties}
-        >
-          {ch === " " ? " " : ch}
-        </span>
-      ))}
+    <span ref={ref} className="mask k-shift-l" onMouseMove={onMove} onMouseLeave={onLeave}>
+      {/* Assistive tech and crawlers read this; the animated letters below are hidden from them. */}
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {text.split("").map((ch, i) => (
+          <span key={i} className="k-letter mask-in inline-block" style={{ "--delay": `${baseDelay + i * 35}ms` } as React.CSSProperties}>
+            {ch === " " ? "\u00A0" : ch}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }

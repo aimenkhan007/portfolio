@@ -10,7 +10,7 @@ export default function Skills() {
       index="05"
       label="Technology"
       title="The engineering stack."
-      lead="Organised the way a product is built: interface, mobile, backend, data and infrastructure, and the automation on top."
+      lead="Organized the way a product is built: interface, mobile, backend, data and infrastructure, and the automation on top."
       flush
     >
       <div className="border-t border-line">

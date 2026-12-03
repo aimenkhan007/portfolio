@@ -266,7 +266,7 @@ export const projects: Project[] = [
     kind: "app",
     badge: "Via Digital X",
     description:
-      "A fast, colourful food delivery app with restaurant discovery, meal customisation and live courier tracking. Order to door in three taps.",
+      "A fast, colorful food delivery app with restaurant discovery, meal customization and live courier tracking. Order to door in three taps.",
     tags: ["Mobile app", "Live tracking", "Ordering", "UI/UX"],
     live: null,
     more: dx("food-delivery-app"),

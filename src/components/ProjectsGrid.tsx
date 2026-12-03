@@ -57,18 +57,18 @@ function ProjectCard({ project, n, index }: { project: Project; n: number; index
       data-cursor="View"
       style={{ "--delay": `${Math.min(index, 8) * 60}ms` } as React.CSSProperties}
     >
-      <div className="min-w-0 p-4 pb-0">
+      <div className="min-w-0 p-3 pb-0 sm:p-4 sm:pb-0">
         <Window project={project} url={project.more?.href ?? "https://digitalx-ai.com"} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" />
       </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-4 sm:p-6">
         <p className="label flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-accent">({pad(n)})</span>
           <span>{kindLabel[project.kind]}</span>
           {project.badge && <span className="text-fg">{project.badge}</span>}
         </p>
-        <h3 className="mt-3 text-lg font-medium tracking-tight text-fg">{project.title}</h3>
-        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
-        <p className="mt-5 border-t border-line pt-3 font-mono text-[11px] leading-relaxed text-muted">
+        <h3 className="mt-2.5 text-lg font-medium tracking-tight text-fg">{project.title}</h3>
+        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
+        <p className="mt-4 border-t border-line pt-3 font-mono text-[11px] leading-relaxed text-muted">
           {project.tags.slice(0, 4).map((tag, t) => (
             <span key={tag}>
               {t > 0 && <span className="mx-1.5 text-line-strong">/</span>}
