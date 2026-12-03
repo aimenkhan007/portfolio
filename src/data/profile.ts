@@ -7,7 +7,7 @@ export const profile = {
   name: "Aimen Khan",
   initials: "AK",
   /* Profile photo in public/. Set to null to fall back to the initials badge. */
-  avatar: "/avatar.jpg" as string | null,
+  avatar: null as string | null,
   role: "Full-Stack Software Developer",
   /* Short descriptor used in the footer and social previews. */
   descriptor: "Full-stack software developer building web applications, SaaS platforms, business systems and mobile apps.",
