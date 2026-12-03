@@ -6,14 +6,14 @@ import { ArrowUpRightIcon } from "./Icons";
 import { Window } from "./Showcase";
 
 /* The non-live projects (software, SaaS and apps delivered through Digital X). */
-const concept = projects.filter((p) => !p.live);
-const kinds = projectKinds.filter((k) => k.id === "all" || concept.some((p) => p.kind === k.id));
+const dxProjects = projects.filter((p) => !p.live);
+const kinds = projectKinds.filter((k) => k.id === "all" || dxProjects.some((p) => p.kind === k.id));
 const kindLabel = Object.fromEntries(projectKinds.map((k) => [k.id, k.label])) as Record<string, string>;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function ProjectsGrid() {
   const [kind, setKind] = useState<ProjectKind | "all">("all");
-  const visible = kind === "all" ? concept : concept.filter((p) => p.kind === kind);
+  const visible = kind === "all" ? dxProjects : dxProjects.filter((p) => p.kind === kind);
 
   return (
     <>
@@ -22,7 +22,7 @@ export default function ProjectsGrid() {
         <div className="flex flex-wrap gap-x-6 gap-y-2" role="tablist" aria-label="Project type">
           {kinds.map((k) => {
             const active = k.id === kind;
-            const count = k.id === "all" ? concept.length : concept.filter((p) => p.kind === k.id).length;
+            const count = k.id === "all" ? dxProjects.length : dxProjects.filter((p) => p.kind === k.id).length;
             return (
               <button
                 key={k.id}

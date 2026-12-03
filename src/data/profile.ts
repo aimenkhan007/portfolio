@@ -53,7 +53,7 @@ export const about = {
   heading: "I build the software behind ambitious ideas.",
   paragraphs: [
     "I'm a full-stack developer who builds complete products: the interface people use, the APIs and databases behind it, and the deployment that keeps it running. I've shipped e-commerce stores, agency and marketing websites, SaaS dashboards, custom business software and mobile apps.",
-    "On the web I work with TypeScript, React, Next.js and Astro, plus WordPress and WooCommerce for content-driven stores. For mobile I build cross-platform apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase, and SQL or NoSQL databases.",
+    "On the web I work with TypeScript, React, Next.js and Astro, plus WordPress, WooCommerce and Shopify for online stores. For mobile I build cross-platform apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase, and SQL or NoSQL databases.",
     "Recent work includes a WooCommerce skincare store, a Flutter grocery delivery app, and clinic, ERP, fintech and logistics platforms delivered through Digital X. Whatever the stack, the goal is the same: fast, accessible and easy to maintain.",
   ],
   /* Quick facts shown in the About profile card. */
@@ -71,7 +71,7 @@ export type Capability = { icon: string; title: string; text: string };
 export const capabilities: Capability[] = [
   { icon: "layers", title: "SaaS platforms", text: "Multi-tenant dashboards, billing, roles and real-time data." },
   { icon: "globe", title: "Web applications", text: "Fast, accessible apps and marketing sites with Next.js, React and Astro." },
-  { icon: "cart", title: "E-commerce stores", text: "WooCommerce and custom storefronts with checkout, tracking and payments." },
+  { icon: "cart", title: "E-commerce stores", text: "Shopify, WooCommerce and custom storefronts with checkout, tracking and payments." },
   { icon: "smartphone", title: "Mobile applications", text: "Cross-platform iOS and Android apps with Flutter and React Native." },
   { icon: "chart", title: "Business dashboards", text: "Admin panels, reporting and live monitoring views for operations teams." },
   { icon: "plug", title: "APIs & integrations", text: "REST and GraphQL APIs, webhooks, payments and third-party systems." },
@@ -93,7 +93,7 @@ export const skills: SkillGroup[] = [
   },
   {
     title: "Backend",
-    items: ["Node.js", "Express", "REST APIs", "GraphQL", "Authentication (JWT, OAuth)", "WordPress & WooCommerce", "PHP", "Stripe & payments", "Webhooks"],
+    items: ["Node.js", "Express", "REST APIs", "GraphQL", "Authentication (JWT, OAuth)", "Shopify", "WordPress & WooCommerce", "PHP", "Stripe & payments", "Webhooks"],
   },
   {
     title: "Data & Cloud",
@@ -314,7 +314,7 @@ export const experience: Experience[] = [
     summary:
       "Designing and building websites, web apps, mobile apps and custom software for the agency and its clients, end to end.",
     bullets: [
-      "Build e-commerce and marketing websites with WordPress, WooCommerce, Next.js and Astro, including the agency's own site.",
+      "Build e-commerce and marketing websites with Shopify, WordPress, WooCommerce, Next.js and Astro, including the agency's own site.",
       "Deliver SaaS dashboards and custom business software such as clinic, ERP, fintech and logistics platforms.",
       "Ship cross-platform iOS and Android apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase.",
       "Own the full lifecycle: UI, APIs and databases, deployment, SEO and performance.",

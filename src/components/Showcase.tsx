@@ -14,7 +14,7 @@ export function Window({ project, url, sizes, priority = false }: { project: Pro
           <i /><i /><i />
         </span>
         <span className="truncate">{host(url)}{url.includes("/portfolio/") ? new URL(url).pathname : ""}</span>
-        <span className="hidden sm:inline">{project.badge === "Live" ? "200 OK" : "concept"}</span>
+        <span className="hidden sm:inline">{project.badge === "Live" ? "200 OK" : project.kind === "app" ? "mobile app" : "software"}</span>
       </div>
       <div className="wipe relative aspect-[16/10] overflow-hidden bg-surface-2">
         {project.image && (
