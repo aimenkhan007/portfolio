@@ -8,7 +8,7 @@ export default function Projects() {
       id="work"
       index="03"
       label="Selected work"
-      title="Products I've shipped and systems I've built."
+      title="Products and systems I've helped build and ship."
       lead="Three live products first, then the software, SaaS and mobile app platforms delivered through Digital X."
       flush
     >

@@ -200,7 +200,7 @@ export const projects: Project[] = [
     kind: "software",
     badge: "Via Digital X",
     description:
-      "One secure platform for scheduling, patient records, video consultations and insurance claims across eight clinic branches. Staff work from a web dashboard; patients book and join consultations in the iOS and Android app.",
+      "Built as part of a collaborative team. One secure platform for scheduling, patient records, video consultations and insurance claims across eight clinic branches. Staff work from a web dashboard; patients book and join consultations in the iOS and Android app.",
     tags: ["SaaS", "Web dashboard", "iOS & Android", "Video calls", "Healthcare"],
     live: null,
     more: dx("clinic-telehealth-platform"),
@@ -211,7 +211,7 @@ export const projects: Project[] = [
     kind: "software",
     badge: "Via Digital X",
     description:
-      "A custom ERP core with a secure REST and GraphQL API layer connecting finance, supply chain and HR systems for a manufacturing group, with live monitoring of pipelines, throughput and deployments.",
+      "Built as part of a collaborative team. A custom ERP core with a secure REST and GraphQL API layer connecting finance, supply chain and HR systems for a manufacturing group, with live monitoring of pipelines, throughput and deployments.",
     tags: ["ERP", "REST", "GraphQL", "Integrations", "Monitoring"],
     live: null,
     more: dx("enterprise-erp-integration"),
@@ -222,7 +222,7 @@ export const projects: Project[] = [
     kind: "software",
     badge: "Via Digital X",
     description:
-      "SaaS dashboard for a fintech's finance team: multi-currency balances, cash-flow and liquidity forecasting, instant settlements and alerts, all in one live view.",
+      "Built as part of a collaborative team. SaaS dashboard for a fintech's finance team: multi-currency balances, cash-flow and liquidity forecasting, instant settlements and alerts, all in one live view.",
     tags: ["SaaS", "Fintech", "Real-time data", "Charts", "Dashboard"],
     live: null,
     more: dx("fintech-treasury-dashboard"),
@@ -233,7 +233,7 @@ export const projects: Project[] = [
     kind: "software",
     badge: "Via Digital X",
     description:
-      "Dispatch software with a live map of every vehicle and shipment, ETAs and status updates, plus a driver tablet app for route timelines and proof of delivery.",
+      "Built as part of a collaborative team. Dispatch software with a live map of every vehicle and shipment, ETAs and status updates, plus a driver tablet app for route timelines and proof of delivery.",
     tags: ["Software", "Live GPS", "Tablet app", "Logistics", "Dashboard"],
     live: null,
     more: dx("fleet-logistics-software"),
@@ -257,7 +257,7 @@ export const projects: Project[] = [
     kind: "app",
     badge: "Via Digital X",
     description:
-      "Rider, driver and car rental apps on one real-time platform, with live GPS tracking, fast driver matching and in-app payments.",
+      "Built as part of a collaborative team. Rider, driver and car rental apps on one real-time platform, with live GPS tracking, fast driver matching and in-app payments.",
     tags: ["Mobile app", "Real-time", "GPS", "Payments", "3 apps"],
     live: null,
     more: dx("ride-hailing-car-rental-apps"),
@@ -315,9 +315,9 @@ export const experience: Experience[] = [
       "Designing and building websites, web apps, mobile apps and custom software for the agency and its clients, end to end.",
     bullets: [
       "Build e-commerce and marketing websites with Shopify, WordPress, WooCommerce, Next.js and Astro, including the agency's own site.",
-      "Deliver SaaS dashboards and custom business software such as clinic, ERP, fintech and logistics platforms.",
+      "Delivered client projects in collaborative teams, leading some and contributing to others, including clinic management, ride-hailing, ERP integration, fintech treasury and fleet logistics platforms, with work spanning UI architecture, API design, database schemas, integrations and CI/CD.",
       "Ship cross-platform iOS and Android apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase.",
-      "Own the full lifecycle: UI, APIs and databases, deployment, SEO and performance.",
+      "Handle SEO and performance alongside deployment.",
     ],
   },
   {
