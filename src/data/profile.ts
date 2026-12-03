@@ -343,5 +343,5 @@ export const site = {
     "Aimen Khan is a full-stack software developer building scalable web applications, SaaS platforms, business systems and mobile apps with TypeScript, React, Next.js, Node.js and Flutter.",
   keywords: ["Aimen Khan", "full-stack developer", "software developer", "Next.js", "React", "Flutter", "SaaS", "mobile apps", "Pakistan"],
   /* Set NEXT_PUBLIC_SITE_URL on Vercel once you know your domain. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aimenkhan.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aimen-khan.vercel.app",
 };
