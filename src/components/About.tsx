@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { about, cta, profile } from "@/data/profile";
 import Section from "./Section";
 import Reveal from "./Reveal";
@@ -9,19 +10,11 @@ export default function About() {
     <Section id="about" index="01" label="About" title={about.heading}>
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
         <Reveal className="space-y-6 text-lg leading-relaxed text-muted lg:col-span-7 lg:col-start-5">
-          {about.paragraphs.map((p, i) =>
-            i === 0 ? (
-              <p key={p} className="words text-xl leading-relaxed sm:text-2xl">
-                {p.split(" ").map((word, w) => (
-                  <span key={w} className="w" style={{ "--i": w } as React.CSSProperties}>
-                    {word}{" "}
-                  </span>
-                ))}
-              </p>
-            ) : (
-              <p key={p}>{p}</p>
-            ),
-          )}
+          {about.paragraphs.map((p, i) => (
+            <p key={p} className={i === 0 ? "text-xl text-fg sm:text-2xl" : ""}>
+              {p}
+            </p>
+          ))}
         </Reveal>
 
         {/* Profile card: square portrait + facts table */}
@@ -49,9 +42,9 @@ export default function About() {
               </div>
             ))}
           </dl>
-          <a href="#contact" className="link label m-5 text-fg">
+          <Link href="/#contact" className="link label m-5 text-fg">
             {cta.secondary} <ArrowRightIcon width={14} height={14} />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </Section>

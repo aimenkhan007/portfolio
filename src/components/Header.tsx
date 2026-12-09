@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cta, nav, profile } from "@/data/profile";
 import { CloseIcon, MenuIcon } from "./Icons";
-import Magnetic from "./Magnetic";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -88,11 +87,9 @@ export default function Header() {
                 </a>
               );
             })}
-            <Magnetic className="ml-2">
-              <Link href="/#contact" className="btn btn-primary h-9 px-4">
-                {cta.nav}
-              </Link>
-            </Magnetic>
+            <Link href="/#contact" className="btn btn-primary ml-2 h-9 px-4">
+              {cta.nav}
+            </Link>
           </nav>
 
           <button

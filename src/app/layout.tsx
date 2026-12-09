@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { profile, site } from "@/data/profile";
-import Intro from "@/components/Intro";
-import Cursor from "@/components/Cursor";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -30,18 +28,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
-      <head>
-        {/* Plays the intro curtain once per tab session: marks <html data-intro="done"> before first paint on later loads. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('intro'))document.documentElement.dataset.intro='done';else sessionStorage.setItem('intro','1')}catch(e){}",
-          }}
-        />
-      </head>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <Intro />
         <div className="progress" aria-hidden="true" />
         <a
           href="#main"
@@ -53,12 +41,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Background: flat canvas, faint grid fading out, grain */}
         <div className="site-bg" aria-hidden="true">
           <div className="site-bg-grid" />
-          <div className="site-bg-spot" />
           <div className="site-bg-noise" />
         </div>
 
         {children}
-        <Cursor />
       </body>
     </html>
   );

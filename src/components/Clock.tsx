@@ -2,12 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-/* Local time in the owner's time zone. Renders a placeholder on the server so hydration always matches. */
-export default function Clock({ timeZone, label }: { timeZone: string; label: string }) {
-  const [time, setTime] = useState("--:--");
+/*
+  Local time in Aimen's time zone. The server renders the fixed offset ("UTC+5"),
+  which is true at any moment and is what scrapers and link previews read; the
+  browser then swaps in the current time.
+*/
+export default function Clock({ timeZone, label, offset }: { timeZone: string; label: string; offset: string }) {
+  const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone });
+    const fmt = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone });
     const tick = () => setTime(fmt.format(new Date()));
     tick();
     const id = setInterval(tick, 15_000);
@@ -16,7 +20,10 @@ export default function Clock({ timeZone, label }: { timeZone: string; label: st
 
   return (
     <span className="font-mono text-xs text-fg tabular-nums">
-      {time} <span className="text-muted">{label}</span>
+      {time ? `${time} ` : ""}
+      <span className="text-muted">
+        {label} · {offset}
+      </span>
     </span>
   );
 }

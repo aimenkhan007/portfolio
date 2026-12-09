@@ -13,12 +13,9 @@ export const profile = {
   built: "03 Mar 2026",
   /* Short descriptor used in the footer and social previews. */
   descriptor: "Full-stack software developer building web applications, SaaS platforms, business systems and mobile apps.",
-  tagline: "I turn business ideas into working software.",
-  /* The hero's second line cycles through these; the first is the real title and is what crawlers see. */
-  heroLines: ["Full-Stack Software Developer", "Web applications", "SaaS platforms", "Mobile apps", "Business systems"],
-  /* Hero supporting statement. */
+  /* The hero's one sentence: who I help and what I build. */
   intro:
-    "I design and build scalable web applications, SaaS platforms, business dashboards and mobile apps: the interface people use, the APIs and databases behind it, and the deployment that keeps it running.",
+    "I help startups and small businesses ship web apps, SaaS dashboards, online stores and mobile apps, from the database to the deployed product.",
   location: "Pakistan",
   workMode: "Remote",
   availability: "Available for new projects",
@@ -105,29 +102,6 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-/* Technology labels used in the hero visual (first items are the pipeline row). */
-export const stackMarquee = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Flutter",
-  "Node.js",
-  "Astro",
-  "React Native",
-  "WordPress",
-  "Tailwind CSS",
-  "PostgreSQL",
-  "MongoDB",
-  "Firebase",
-  "Supabase",
-  "Prisma",
-  "Docker",
-  "AWS",
-  "Vercel",
-  "Cloudflare",
-  "Stripe",
-  "Figma",
-];
 
 export type Experience = {
   role: string;
