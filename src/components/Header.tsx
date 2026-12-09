@@ -38,7 +38,7 @@ export default function Header() {
        close on Escape, and return focus to the toggle when the menu closes. */
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const toggle = toggleRef.current;
-    const behind = [document.getElementById("main"), document.querySelector("footer")].filter(
+    const behind = [document.getElementById("main"), document.querySelector("footer"), document.querySelector('a[href="#main"]')].filter(
       (el): el is HTMLElement => el instanceof HTMLElement,
     );
     document.addEventListener("keydown", onKey);
