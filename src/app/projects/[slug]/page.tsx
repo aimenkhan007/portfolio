@@ -119,11 +119,25 @@ export default async function ProjectPage({ params }: Props) {
             <StackChips stack={project.stack} />
           </Block>
 
-          {gallery.length > 0 && (
-            <div className="grid items-start gap-5 border-t border-line p-3 sm:grid-cols-2 sm:p-8">
-              {gallery.map((img) => (
-                <ProjectMedia key={img.alt} project={project} image={img} sizes="(min-width: 640px) 560px, 100vw" />
-              ))}
+          {/* Gallery: desktop screenshots full width, phone screenshots side by side */}
+          {gallery.some((img) => !img.phone) && (
+            <div className="grid gap-5 border-t border-line p-3 sm:p-8">
+              {gallery
+                .filter((img) => !img.phone)
+                .map((img) => (
+                  <ProjectMedia key={img.alt} project={project} image={img} sizes="(min-width: 1216px) 1150px, 100vw" />
+                ))}
+            </div>
+          )}
+          {gallery.some((img) => img.phone) && (
+            <div className="flex flex-wrap justify-center gap-6 border-t border-line px-3 py-10 sm:gap-10 sm:px-8">
+              {gallery
+                .filter((img) => img.phone)
+                .map((img) => (
+                  <div key={img.alt} className="w-[min(15rem,42vw)]">
+                    <ProjectMedia project={project} image={img} sizes="240px" />
+                  </div>
+                ))}
             </div>
           )}
 

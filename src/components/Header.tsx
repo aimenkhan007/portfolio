@@ -67,7 +67,7 @@ export default function Header() {
               <span className="grid size-7 place-items-center bg-fg font-mono text-xs font-bold text-canvas">{profile.initials}</span>
             )}
             <span className="tracking-tight">{profile.name}</span>
-            <span className="label hidden lg:inline">/ {profile.role}</span>
+            <span className="label hidden min-[1200px]:inline">/ {profile.role}</span>
           </Link>
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">

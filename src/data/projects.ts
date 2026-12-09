@@ -5,6 +5,7 @@
     1. Copy one entry below and change its fields.
     2. Put screenshots in public/projects/<slug>/ (PNG or JPEG, 1600px wide is plenty).
        Next.js serves them as AVIF/WebP at the right size automatically.
+       If the cover is a .webp, also save a JPEG copy beside it as <name>.og.jpg for the social card.
     3. Set status: "published". It then appears on the home page, gets its own page at
        /projects/<slug>, and is added to the sitemap.
 
@@ -22,6 +23,9 @@ export type ProjectImage = {
   alt: string;
   /* Show inside a phone frame instead of a browser frame. */
   phone?: boolean;
+  /* Pixel size of the file, so the frame keeps the screenshot's proportions instead of cropping it. */
+  width?: number;
+  height?: number;
 };
 
 export type Project = {
@@ -99,10 +103,10 @@ export const allProjects: Project[] = [
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Flutter", "Riverpod", "Supabase", "PostgreSQL", "MapLibre", "Vercel"],
     images: [
-      /* PLACEHOLDER: add real screenshots to public/projects/convoyr/ and set src. */
-      { src: null, alt: "Convoyr dispatch board with best-fit driver ranking" },
-      { src: null, alt: "Convoyr live fleet map" },
-      { src: null, alt: "Convoyr Flutter driver app showing today's load", phone: true },
+      { src: "/projects/convoyr/01-dispatch-board.webp", alt: "Convoyr dispatch board with unassigned and assigned loads", width: 1214, height: 685 },
+      { src: "/projects/convoyr/02-load-detail.webp", alt: "Convoyr load record with route progress and stops", width: 1214, height: 685 },
+      { src: "/projects/convoyr/03-driver-today.webp", alt: "Convoyr driver app showing today's load and next stop", phone: true, width: 406, height: 685 },
+      { src: "/projects/convoyr/04-proof-of-delivery.webp", alt: "Convoyr driver app proof of delivery with photos and signature", phone: true, width: 406, height: 685 },
     ],
     links: {
       live: "https://convoyr.vercel.app",

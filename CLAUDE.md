@@ -29,7 +29,7 @@ Personal portfolio site for **Aimen Khan, full-stack developer** (web, mobile ap
 - **Projects**: `Projects.tsx` = featured card (`ProjectMedia` plays `links.video` if set, else the first image) + `ProjectGrid` (client-side filter chips; "All" excludes the featured project, a category filter includes it). Cards link to `/projects/[slug]`. Project page: hero image, problem, role, features, decisions, stack, gallery, links, next project; own metadata, OG/Twitter image and CreativeWork JSON-LD. `instant = false` on that route so `notFound()` runs before streaming.
 - **Motion** (owner chose quiet motion, 9 Dec 2026): scroll reveals via `<Reveal>` (client component that owns `is-visible`; never add `is-visible`/`data-reveal` from outside React), masked section-heading rise, card hover lift, scroll progress line. Intro curtain, cursor follower, spotlight, dot-field canvas, magnetic buttons, scramble, count-up, ticker, kinetic letters and the fake hero dashboard were removed. Everything respects `prefers-reduced-motion`.
 - Images: `next/image` with AVIF/WebP (`next.config.ts`), correct `sizes`, lazy below the fold.
-- Don't call `new Date()` inside a component render (prerender fails with `cacheComponents`); compute at module scope. The footer "Build" stamp is the fixed `profile.built` string.
+- Don't call `new Date()` inside a component render (prerender fails with `cacheComponents`); compute at module scope. The footer shows the current year only (no build stamp).
 - `next dev` does not reliably pick up edits to `globals.css`; restart it after changing that file. Lighthouse against localhost gives a misleading mobile LCP (simulated); measure on a Vercel URL.
 
 ## Contact form

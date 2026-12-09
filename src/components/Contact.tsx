@@ -14,7 +14,7 @@ const linkedinHandle = new URL(profile.socials.linkedin).pathname.split("/").fil
 const channels = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}`, external: false },
   { label: "LinkedIn", value: linkedinHandle, href: profile.socials.linkedin, external: true },
-  { label: "WhatsApp", value: profile.phoneDisplay, href: profile.whatsapp, external: true },
+  { label: "WhatsApp", value: "Message on WhatsApp", href: profile.whatsapp, external: true },
   { label: "Phone", value: profile.phoneDisplay, href: `tel:${profile.phoneE164}`, external: false },
 ];
 

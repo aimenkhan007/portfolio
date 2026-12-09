@@ -19,8 +19,10 @@ type Props = {
 */
 export default function ProjectMedia({ project, image = project.images[0], sizes, priority = false, allowVideo = false }: Props) {
   const video = allowVideo ? project.links.video : undefined;
+  /* Use the screenshot's own proportions when known, so nothing is cropped. */
+  const ratio = image?.width && image?.height ? { aspectRatio: `${image.width} / ${image.height}` } : undefined;
   const screen = (
-    <div className={`relative overflow-hidden bg-surface-2 ${image?.phone ? "aspect-[9/19]" : "aspect-[16/10]"}`}>
+    <div className={`relative overflow-hidden bg-surface-2 ${ratio ? "" : image?.phone ? "aspect-[9/19]" : "aspect-[16/10]"}`} style={ratio}>
       {video ? (
         <video
           className="absolute inset-0 size-full object-cover object-top"

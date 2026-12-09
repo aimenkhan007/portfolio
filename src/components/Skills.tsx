@@ -10,7 +10,7 @@ export default function Skills() {
       index="05"
       label="Technology"
       title="The stack behind the work above."
-      lead="Every item here is used in a project or live site on this page."
+      lead="Tools I use day to day."
       flush
     >
       <div className="border-t border-line">
