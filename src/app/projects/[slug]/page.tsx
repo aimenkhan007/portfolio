@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,7 +44,9 @@ export default async function ProjectPage({ params }: Props) {
 
   const index = projects.indexOf(project);
   const next = projects[(index + 1) % projects.length];
-  const [cover, ...gallery] = project.images;
+  /* Skip any image whose file isn't in /public yet, so a screenshot still to come never renders broken. */
+  const images = project.images.filter((img) => !img.src || existsSync(join(process.cwd(), "public", img.src)));
+  const [cover, ...gallery] = images;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -66,7 +70,7 @@ export default async function ProjectPage({ params }: Props) {
               <span aria-hidden="true">←</span> All work
             </Link>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <TypeBadge project={project} />
+              <TypeBadge project={project} />{" "}
               {project.year && <span className="label">{project.year}</span>}
             </div>
             <h1 className="mt-5 text-4xl font-medium tracking-[-0.04em] text-fg sm:text-6xl">{project.title}</h1>

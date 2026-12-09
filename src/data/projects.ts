@@ -97,14 +97,16 @@ export const allProjects: Project[] = [
       "One-click demo carrier that resets every night.",
     ],
     decisions: [
-      "Row-level security for multi-tenancy. Every business table carries an org_id and Postgres enforces isolation, not the app, so a bug in the web or driver code can't leak another carrier's data. Drivers never write to loads directly: a database function only allows the next status step and needs a proof of delivery first. 33 automated checks try to break this from a second carrier.",
-      "Realtime instead of polling. The board, load page and map subscribe to Postgres changes, and the driver app streams its current load, so an assignment made on the board shows up on the phone within about a second.",
+      "Row-level security for multi-tenancy. Every business table carries an org_id, and Postgres decides which carrier sees which rows, not the app. Isolation is enforced by row-level security and covered by automated tests in the repo (33 database checks, all passing). Drivers can only read their own loads: status changes go through a database function that allows only the next step and needs a proof of delivery before a load is marked delivered.",
+      "Realtime instead of polling. The board, load page and map subscribe to Postgres changes, and the driver app streams its current load, so an assignment made on the board shows up on the phone near-instantly.",
       "The truck simulator lives in the database. It runs on pg_cron every minute, so no service key has to sit in an external scheduler; an Edge Function wraps it for manual runs.",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Flutter", "Riverpod", "Supabase", "PostgreSQL", "MapLibre", "Vercel"],
     images: [
       { src: "/projects/convoyr/01-dispatch-board.webp", alt: "Convoyr dispatch board with unassigned and assigned loads", width: 1214, height: 685 },
       { src: "/projects/convoyr/02-load-detail.webp", alt: "Convoyr load record with route progress and stops", width: 1214, height: 685 },
+      /* Shown once the file exists in public/; add width and height when it does. */
+      { src: "/projects/convoyr/05-overview-map.webp", alt: "Operations overview with KPI cards and live fleet map" },
       { src: "/projects/convoyr/03-driver-today.webp", alt: "Convoyr driver app showing today's load and next stop", phone: true, width: 406, height: 685 },
       { src: "/projects/convoyr/04-proof-of-delivery.webp", alt: "Convoyr driver app proof of delivery with photos and signature", phone: true, width: 406, height: 685 },
     ],

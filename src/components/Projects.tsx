@@ -19,7 +19,7 @@ export default function Projects() {
         </div>
         <div className="flex flex-col p-5 sm:p-8 lg:col-span-5">
           <p className="label flex items-center gap-3">
-            <span className="index">Featured</span>
+            <span className="index">Featured</span>{" "}
             <TypeBadge project={f} />
           </p>
           <h3 id="featured-title" className="mt-5 text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl">

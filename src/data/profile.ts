@@ -49,7 +49,7 @@ export const about = {
   paragraphs: [
     "I'm a full-stack developer in Pakistan, working remotely with clients in other time zones. I've built for clients since 2023, first as a freelancer and now at Digital X, a digital agency.",
     "Recent work: a WooCommerce store with 90+ products for a skincare brand, a Flutter grocery storefront on Firebase, the Digital X site on Astro and Cloudflare, and Convoyr, a dispatch platform with a Next.js web app, a Flutter driver app and a Supabase backend.",
-    "How I work: typed code, business rules enforced in the database where it matters (Convoyr's tenant isolation is covered by 33 automated checks), and a handover with hosting and access set up so you can run the product without me.",
+    "How I work: typed code, business rules enforced in the database where it matters (Convoyr ships with 33 automated database checks covering tenant isolation, driver permissions and the delivery flow), and a handover with hosting and access set up so you can run the product without me.",
   ],
   /* Quick facts shown in the About profile card. */
   facts: [
