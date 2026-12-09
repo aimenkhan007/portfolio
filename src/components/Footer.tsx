@@ -18,7 +18,7 @@ export default function Footer() {
               {nav.map((item, i) => (
                 <li key={item.href}>
                   <a href={item.href} className="link font-mono text-xs text-muted hover:text-fg">
-                    <span className="text-line-strong">0{i + 1}</span> {item.label}
+                    <span className="text-muted">0{i + 1}</span> {item.label}
                   </a>
                 </li>
               ))}

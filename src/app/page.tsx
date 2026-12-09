@@ -5,6 +5,7 @@ import Capabilities from "@/components/Capabilities";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
+import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { profile, site, skills } from "@/data/profile";
@@ -35,6 +36,7 @@ export default function Home() {
         <Projects />
         <Experience />
         <Skills />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

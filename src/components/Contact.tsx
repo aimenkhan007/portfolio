@@ -32,8 +32,8 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const json = (await res.json()) as { ok: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong.");
+      const json = (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error ?? "Something went wrong sending your message.");
       form.reset();
       setStatus({ kind: "sent" });
     } catch (err) {
@@ -97,7 +97,7 @@ export default function Contact() {
               {status.kind === "sending" ? "Sending…" : contact.cta}
             </button>
             <p role="status" aria-live="polite" className="font-mono text-xs">
-              {status.kind === "sent" && <span className="text-accent">[ok] Thanks! I&apos;ll reply within a day.</span>}
+              {status.kind === "sent" && <span className="text-accent">[ok] Thanks, your message was sent. I&apos;ll reply by email.</span>}
               {status.kind === "error" && (
                 <span className="text-red-400">
                   [err] {status.message}{" "}

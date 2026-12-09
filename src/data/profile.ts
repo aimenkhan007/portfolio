@@ -12,7 +12,7 @@ export const profile = {
   /* Shown in the footer as "Build …". A fixed date chosen by the owner, not the deploy date. */
   built: "03 Mar 2026",
   /* Short descriptor used in the footer and social previews. */
-  descriptor: "Full-stack software developer building web applications, SaaS platforms, business systems and mobile apps.",
+  descriptor: "Full-stack developer building web apps, SaaS dashboards, online stores and mobile apps for startups and small businesses.",
   /* The hero's one sentence: who I help and what I build. */
   intro:
     "I help startups and small businesses ship web apps, SaaS dashboards, online stores and mobile apps, from the database to the deployed product.",
@@ -47,11 +47,11 @@ export const cta = {
 };
 
 export const about = {
-  heading: "I build the software behind ambitious ideas.",
+  heading: "One developer for the whole stack.",
   paragraphs: [
-    "I'm a full-stack developer who builds complete products: the interface people use, the APIs and databases behind it, and the deployment that keeps it running. I've shipped e-commerce stores, agency and marketing websites, SaaS dashboards, custom business software and mobile apps.",
-    "On the web I work with TypeScript, React, Next.js and Astro, plus WordPress, WooCommerce and Shopify for online stores. For mobile I build cross-platform apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase, and SQL or NoSQL databases.",
-    "Recent work includes a WooCommerce skincare store, a Flutter grocery delivery app, and clinic, ERP, fintech and logistics platforms delivered through Digital X. Whatever the stack, the goal is the same: fast, accessible and easy to maintain.",
+    "I'm a full-stack developer in Pakistan, working remotely with clients in other time zones. I've built for clients since 2023, first as a freelancer and now at Digital X, a digital agency.",
+    "Recent work: a WooCommerce store with 90+ products for a skincare brand, a Flutter grocery storefront on Firebase, the Digital X site on Astro and Cloudflare, and Convoyr, a dispatch platform with a Next.js web app, a Flutter driver app and a Supabase backend.",
+    "How I work: typed code, business rules enforced in the database where it matters (Convoyr's tenant isolation is covered by 33 automated checks), and a handover with hosting and access set up so you can run the product without me.",
   ],
   /* Quick facts shown in the About profile card. */
   facts: [
@@ -62,45 +62,34 @@ export const about = {
   ],
 };
 
-/* "What I build": product-building capabilities. Icons are keys into Capabilities.tsx. */
-export type Capability = { icon: string; title: string; text: string };
+/* "What I build": the services offered. `projects` lists slugs from src/data/projects.ts that show
+   this kind of work; links to hidden or missing projects are dropped automatically. */
+export type Capability = { title: string; text: string; projects?: string[] };
 
 export const capabilities: Capability[] = [
-  { icon: "layers", title: "SaaS platforms", text: "Multi-tenant dashboards, billing, roles and real-time data." },
-  { icon: "globe", title: "Web applications", text: "Fast, accessible apps and marketing sites with Next.js, React and Astro." },
-  { icon: "cart", title: "E-commerce stores", text: "Shopify, WooCommerce and custom storefronts with checkout, tracking and payments." },
-  { icon: "smartphone", title: "Mobile applications", text: "Cross-platform iOS and Android apps with Flutter and React Native." },
-  { icon: "chart", title: "Business dashboards", text: "Admin panels, reporting and live monitoring views for operations teams." },
-  { icon: "plug", title: "APIs & integrations", text: "REST and GraphQL APIs, webhooks, payments and third-party systems." },
-  { icon: "server", title: "Custom business software", text: "ERP, logistics and clinic systems shaped around how a business works." },
-  { icon: "workflow", title: "Business automation", text: "AI assistants and n8n or Zapier workflows that remove repetitive work." },
+  { title: "SaaS platforms", text: "Multi-tenant apps with roles, real-time data and per-customer data isolation.", projects: ["convoyr"] },
+  { title: "Web applications", text: "Next.js, React and Astro apps and marketing sites, statically rendered where possible.", projects: ["convoyr", "digital-x"] },
+  { title: "E-commerce stores", text: "WooCommerce stores and custom storefronts with checkout, order tracking and local payment options.", projects: ["esha-organics", "kissan-ki-dukan"] },
+  { title: "Mobile applications", text: "Cross-platform iOS and Android apps in Flutter, sharing a backend with the web app.", projects: ["convoyr"] },
+  { title: "Business dashboards", text: "Admin panels, live maps and operational views that update without a refresh.", projects: ["convoyr"] },
+  { title: "APIs & integrations", text: "Database functions, server endpoints, email delivery, spam protection and third-party services.", projects: ["digital-x", "convoyr"] },
+  { title: "Custom business software", text: "Dispatch, operations and back-office tools shaped around how a business already works.", projects: ["convoyr"] },
+  { title: "Business automation", text: "Workflows that remove repetitive steps, such as invoicing the moment a delivery is proven.", projects: ["convoyr"] },
 ];
 
 
 export type SkillGroup = { title: string; items: string[] };
 
+/* Main grid: only skills backed by a published project or live site (named in the comment). */
 export const skills: SkillGroup[] = [
-  {
-    title: "Frontend",
-    items: ["TypeScript", "JavaScript", "React", "Next.js", "Astro", "Tailwind CSS", "HTML & CSS", "Framer Motion", "Accessibility"],
-  },
-  {
-    title: "Mobile",
-    items: ["Flutter", "Dart", "React Native", "Expo", "iOS & Android", "Push notifications", "App Store & Play publishing"],
-  },
-  {
-    title: "Backend",
-    items: ["Node.js", "Express", "REST APIs", "GraphQL", "Authentication (JWT, OAuth)", "Shopify", "WordPress & WooCommerce", "PHP", "Stripe & payments", "Webhooks"],
-  },
-  {
-    title: "Data & Cloud",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Firebase", "Supabase", "Prisma", "Redis", "Vercel", "Cloudflare Workers", "AWS", "Docker"],
-  },
-  {
-    title: "AI & Automation",
-    items: ["OpenAI & Claude APIs", "AI chat assistants", "n8n / Zapier automations", "Cursor & Copilot", "Prompt engineering"],
-  },
+  { title: "Frontend", items: ["TypeScript", "React", "Next.js", "Astro", "Tailwind CSS"] }, // Convoyr, Digital X, this site
+  { title: "Mobile", items: ["Flutter", "Dart", "Riverpod", "Progressive web apps"] }, // Convoyr driver app, Kissan Ki Dukan
+  { title: "Backend & data", items: ["Supabase", "PostgreSQL & row-level security", "Firebase", "Cloudflare Workers & D1", "WordPress & WooCommerce", "PHP"] }, // Convoyr, Kissan Ki Dukan, Digital X, Esha Organics
+  { title: "Hosting & delivery", items: ["Vercel", "Cloudflare", "Git & GitHub", "Resend email"] }, // Convoyr, Digital X, this site
 ];
+
+/* Shown as one line under the grid. Tools used in client work without a public project to point to yet. */
+export const alsoWorkWith = ["Shopify", "React Native", "Node.js", "OpenAI & Claude APIs", "n8n & Zapier automations"];
 
 
 export type Experience = {
@@ -119,10 +108,9 @@ export const experience: Experience[] = [
     summary:
       "Designing and building websites, web apps, mobile apps and custom software for the agency and its clients, end to end.",
     bullets: [
-      "Build e-commerce and marketing websites with Shopify, WordPress, WooCommerce, Next.js and Astro, including the agency's own site.",
-      "Delivered client projects in collaborative teams, leading some and contributing to others, including clinic management, ride-hailing, ERP integration, fintech treasury and fleet logistics platforms, with work spanning UI architecture, API design, database schemas, integrations and CI/CD.",
+      "Build e-commerce and marketing websites with WordPress, WooCommerce, Shopify, Next.js and Astro, including the agency's own site.",
+      "Built and shipped web apps, SaaS dashboards, e-commerce, mobile apps and custom business software for agency clients, including CI/CD and SEO. Led the team on some projects and contributed to others.",
       "Ship cross-platform iOS and Android apps with Flutter and React Native, backed by Node.js APIs, Firebase or Supabase.",
-      "Handle SEO and performance alongside deployment.",
     ],
   },
   {
@@ -140,15 +128,15 @@ export const experience: Experience[] = [
 
 export const contact = {
   heading: "Let's build something.",
-  text: "Have a project, product, business system or idea that needs to become real software? Send a message and I'll get back to you within a day.",
+  text: "Have a product, a business system or an idea that needs to become real software? Tell me what you're building and what it needs to do.",
   cta: "Start a conversation",
 };
 
 export const site = {
   title: "Aimen Khan — Full-Stack Software Developer",
   description:
-    "Aimen Khan is a full-stack software developer building scalable web applications, SaaS platforms, business systems and mobile apps with TypeScript, React, Next.js, Node.js and Flutter.",
-  keywords: ["Aimen Khan", "full-stack developer", "software developer", "Next.js", "React", "Flutter", "SaaS", "mobile apps", "Pakistan"],
+    "Aimen Khan is a full-stack developer who builds web apps, SaaS dashboards, online stores and mobile apps with Next.js, React, Flutter and Supabase. See live client sites and a demo with source code.",
+  keywords: ["Aimen Khan", "full-stack developer", "freelance developer", "Next.js developer", "Flutter developer", "Supabase", "SaaS", "web apps", "mobile apps"],
   /* Set NEXT_PUBLIC_SITE_URL on Vercel once you know your domain. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aimen-khan.vercel.app",
 };
