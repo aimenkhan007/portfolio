@@ -565,17 +565,104 @@ html[data-intro="done"] .intro {
   display: block;
   transition: transform 0.45s var(--ease-out-expo);
 }
-.swap > span + span {
+.swap::after {
+  /* Duplicate label drawn by CSS, so scrapers and screen readers read the word once. */
+  content: attr(data-label);
   position: absolute;
   inset: 0;
   transform: translateY(100%);
   color: var(--fg);
+  transition: transform 0.45s var(--ease-out-expo);
 }
 .swap:hover > span:first-child {
   transform: translateY(-100%);
 }
-.swap:hover > span + span {
+.swap:hover::after {
   transform: none;
+}
+
+/* ---------- Project cards ---------- */
+
+/* Hairline card that lifts slightly on hover */
+.card {
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+a.card:hover,
+.card:has(a:hover) {
+  border-color: var(--line-strong);
+}
+a.card:hover {
+  transform: translateY(-4px);
+  background: var(--surface);
+}
+
+/* Type badge: mono label in a hairline box */
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line-strong);
+  padding: 0.3rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+/* Stack chip */
+.chip {
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+/* Filter chip (a real button with aria-pressed) */
+.filter {
+  border: 1px solid var(--line-strong);
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+.filter:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+.filter.is-active {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--canvas);
+}
+
+/* Phone frame for mobile screenshots */
+.phone {
+  border: 1px solid var(--line-strong);
+  border-radius: 1.75rem;
+  padding: 0.5rem;
+  background: var(--surface);
+}
+.phone > div {
+  border-radius: 1.3rem;
+}
+
+/* Marked placeholder where a screenshot is still to come */
+.placeholder {
+  background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 12px);
 }
 
 /* Magnetic wrapper (transform set by Magnetic.tsx) */
@@ -855,6 +942,8 @@ html[data-intro="done"] .intro {
   .btn,
   .link,
   .swap > span,
+  .swap::after,
+  .card,
   .magnetic,
   .k-letter,
   [data-reveal] .mask-in {

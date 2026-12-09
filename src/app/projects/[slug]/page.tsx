@@ -1,0 +1,179 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ProjectMedia from "@/components/ProjectMedia";
+import { StackChips, TypeBadge } from "@/components/ProjectBits";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/Icons";
+import { getProject, projects } from "@/data/projects";
+import { profile, site } from "@/data/profile";
+
+type Props = { params: Promise<{ slug: string }> };
+
+/*
+  Every published project is prerendered from generateStaticParams, so direct visits are
+  static. Navigation is allowed to block (instant = false) rather than stream, so that
+  notFound() for hidden or unknown slugs still answers with a real 404 status.
+*/
+export const instant = false;
+
+/* Only published projects get a page; hidden ones and unknown slugs 404 via notFound(). */
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = getProject((await params).slug);
+  if (!project) return {};
+  const title = `${project.title} — ${profile.name}`;
+  return {
+    title,
+    description: project.oneLiner,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: { title, description: project.oneLiner, url: `/projects/${project.slug}`, type: "article", siteName: profile.name },
+    twitter: { card: "summary_large_image", title, description: project.oneLiner },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const project = getProject((await params).slug);
+  if (!project) notFound();
+
+  const index = projects.indexOf(project);
+  const next = projects[(index + 1) % projects.length];
+  const [cover, ...gallery] = project.images;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.oneLiner,
+    url: `${site.url}/projects/${project.slug}`,
+    ...(project.year ? { dateCreated: String(project.year) } : {}),
+    keywords: project.stack.join(", "),
+    author: { "@type": "Person", name: profile.name, url: site.url },
+  };
+
+  return (
+    <>
+      <Header />
+      <main id="main" className="flex-1 pt-14">
+        <article className="frame">
+          {/* Intro */}
+          <header className="px-5 pt-10 pb-10 sm:px-8 lg:pt-16">
+            <Link href="/#work" className="link label hover:text-fg">
+              <span aria-hidden="true">←</span> All work
+            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <TypeBadge project={project} />
+              {project.year && <span className="label">{project.year}</span>}
+            </div>
+            <h1 className="mt-5 text-4xl font-medium tracking-[-0.04em] text-fg sm:text-6xl">{project.title}</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{project.oneLiner}</p>
+            <ProjectLinks project={project} />
+          </header>
+
+          {/* Hero image */}
+          <div className="border-t border-line p-3 sm:p-8">
+            <ProjectMedia project={project} image={cover} sizes="(min-width: 1216px) 1150px, 100vw" priority allowVideo />
+          </div>
+
+          {/* Problem + role */}
+          <div className="grid border-t border-line lg:grid-cols-2">
+            <Block title="The problem">
+              <p>{project.problem}</p>
+            </Block>
+            <Block title="My role" className="border-t border-line lg:border-t-0 lg:border-l">
+              <p>{project.role}</p>
+            </Block>
+          </div>
+
+          {project.features.length > 0 && (
+            <Block title="Key features" className="border-t border-line">
+              <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2">
+                {project.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span className="mt-2.5 size-1 shrink-0 bg-accent" aria-hidden="true" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
+
+          {project.decisions.length > 0 && (
+            <Block title="Technical decisions" className="border-t border-line">
+              <ol className="grid gap-8 lg:grid-cols-3">
+                {project.decisions.map((d, i) => (
+                  <li key={d}>
+                    <span className="index">({String(i + 1).padStart(2, "0")})</span>
+                    <p className="mt-3">{d}</p>
+                  </li>
+                ))}
+              </ol>
+            </Block>
+          )}
+
+          <Block title="Stack" className="border-t border-line">
+            <StackChips stack={project.stack} />
+          </Block>
+
+          {gallery.length > 0 && (
+            <div className="grid items-start gap-5 border-t border-line p-3 sm:grid-cols-2 sm:p-8">
+              {gallery.map((img) => (
+                <ProjectMedia key={img.alt} project={project} image={img} sizes="(min-width: 640px) 560px, 100vw" />
+              ))}
+            </div>
+          )}
+
+          {/* Next project */}
+          {next && next.slug !== project.slug && (
+            <Link href={`/projects/${next.slug}`} className="group block border-t border-line px-5 py-10 transition-colors hover:bg-surface sm:px-8">
+              <span className="label">Next project</span>
+              <span className="mt-3 flex items-center gap-4 text-3xl font-medium tracking-tight text-fg sm:text-4xl">
+                {next.title}
+                <ArrowRightIcon width={24} height={24} className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          )}
+        </article>
+      </main>
+      <Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    </>
+  );
+}
+
+function Block({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
+  return (
+    <section className={`px-5 py-10 sm:px-8 lg:py-14 ${className}`}>
+      <h2 className="label mb-5">{title}</h2>
+      <div className="max-w-none leading-relaxed text-fg/90">{children}</div>
+    </section>
+  );
+}
+
+function ProjectLinks({ project }: { project: NonNullable<ReturnType<typeof getProject>> }) {
+  const { live, secondary, github } = project.links;
+  if (!live && !secondary && !github) return null;
+  return (
+    <div className="mt-8 flex flex-wrap gap-3">
+      {live && (
+        <a href={live} target="_blank" rel="noreferrer" className="btn btn-primary">
+          {project.type === "demo" ? "Try live demo" : "Visit live site"} <ArrowUpRightIcon width={13} height={13} />
+        </a>
+      )}
+      {secondary && (
+        <a href={secondary.href} target="_blank" rel="noreferrer" className="btn btn-secondary">
+          {secondary.label} <ArrowUpRightIcon width={13} height={13} />
+        </a>
+      )}
+      {github && (
+        <a href={github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+          View code <ArrowUpRightIcon width={13} height={13} />
+        </a>
+      )}
+    </div>
+  );
+}

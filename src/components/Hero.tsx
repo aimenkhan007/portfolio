@@ -1,4 +1,5 @@
-import { cta, profile, projects } from "@/data/profile";
+import { cta, profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 import { ArrowRightIcon, DownloadIcon } from "./Icons";
 import HeroVisual from "./HeroVisual";
 import Magnetic from "./Magnetic";
@@ -13,7 +14,7 @@ import HeroField from "./HeroField";
 const d = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
 /* Proof points derived from the real portfolio data, never typed by hand. */
-const liveCount = projects.filter((p) => p.live).length;
+const liveCount = projects.filter((p) => p.type === "live").length;
 const proof: { value: React.ReactNode; label: string }[] = [
   { value: <CountUp value={projects.length} delay={400} />, label: "Portfolio projects" },
   { value: <CountUp value={liveCount} delay={550} />, label: "Live in production" },

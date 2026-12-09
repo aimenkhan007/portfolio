@@ -10,7 +10,7 @@ import Magnetic from "./Magnetic";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState("top");
+  const [active, setActive] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function Header() {
   /* Highlight the nav item for the section currently in the middle of the viewport. */
   useEffect(() => {
     const sections = nav
-      .map((item) => document.getElementById(item.href.slice(1)))
+      .map((item) => document.getElementById(item.href.split("#")[1]))
       .filter((el): el is HTMLElement => el !== null);
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
@@ -61,7 +61,7 @@ export default function Header() {
         }`}
       >
         <div className="frame flex h-14 items-center justify-between border-y-0 px-5 sm:px-8">
-          <Link href="#top" className="flex items-center gap-3 text-sm font-medium text-fg" aria-label="Back to top">
+          <Link href="/#top" className="flex items-center gap-3 text-sm font-medium text-fg" aria-label="Back to top">
             {profile.avatar ? (
               <Image src={profile.avatar} alt="" width={64} height={64} className="size-7 object-cover grayscale" />
             ) : (
@@ -73,7 +73,7 @@ export default function Header() {
 
           <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
             {nav.map((item, i) => {
-              const isActive = active === item.href.slice(1);
+              const isActive = active === item.href.split("#")[1];
               return (
                 <a
                   key={item.href}
@@ -81,18 +81,17 @@ export default function Header() {
                   aria-current={isActive ? "true" : undefined}
                   className={`label py-2 transition-colors hover:text-fg ${isActive ? "text-fg" : ""}`}
                 >
-                  <span className={`mr-1.5 ${isActive ? "text-accent" : "text-line-strong"}`}>0{i + 1}</span>
-                  <span className="swap">
+                  <span className={`mr-1.5 ${isActive ? "text-accent" : "text-muted"}`} aria-hidden="true">0{i + 1}</span>
+                  <span className="swap" data-label={item.label}>
                     <span>{item.label}</span>
-                    <span aria-hidden="true">{item.label}</span>
                   </span>
                 </a>
               );
             })}
             <Magnetic className="ml-2">
-              <a href="#contact" className="btn btn-primary h-9 px-4">
+              <Link href="/#contact" className="btn btn-primary h-9 px-4">
                 {cta.nav}
-              </a>
+              </Link>
             </Magnetic>
           </nav>
 
@@ -131,9 +130,9 @@ export default function Header() {
               {item.label}
             </a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-8 w-full">
+          <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-8 w-full">
             {cta.nav}
-          </a>
+          </Link>
           <p className="label mt-auto pt-8">
             {profile.email} · {profile.location} · {profile.workMode}
           </p>
