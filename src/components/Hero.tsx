@@ -44,17 +44,13 @@ export default function Hero() {
 
         {/* Name, role and the one sentence that says who I help and what I build */}
         <div className="cross px-5 pt-16 pb-14 sm:px-8 lg:pt-24 lg:pb-20">
-          <h1 className="animate-rise text-[3.25rem] leading-[0.95] font-medium tracking-[-0.045em] text-fg sm:text-7xl lg:text-[7.5rem]">
-            <span className="mask block" style={d(60)}>
-              <span className="mask-in">{profile.name}</span>
-            </span>
-            <span className="mask mt-3 block text-muted lg:mt-4" style={d(160)}>
-              <span className="mask-in">{profile.role}</span>
-            </span>
+          {/* Name, role and sentence paint immediately (no entrance animation): they are the
+              largest content on the page, so hiding them would delay Largest Contentful Paint. */}
+          <h1 className="text-[3.25rem] leading-[0.95] font-medium tracking-[-0.045em] text-fg sm:text-7xl lg:text-[7.5rem]">
+            <span className="block">{profile.name}</span>
+            <span className="mt-3 block text-muted lg:mt-4">{profile.role}</span>
           </h1>
-          <p className="animate-fade-up mt-10 max-w-3xl text-xl leading-relaxed text-fg sm:text-2xl" style={d(280)}>
-            {profile.intro}
-          </p>
+          <p className="mt-10 max-w-3xl text-xl leading-relaxed text-fg sm:text-2xl">{profile.intro}</p>
           <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-3" style={d(360)}>
             <Link href="/#work" className="btn btn-primary group">
               {cta.primary}
