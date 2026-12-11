@@ -15,7 +15,7 @@
 
 /* live = a client site in production, demo = Aimen's own build, team = built in a team (role stated). */
 export type ProjectType = "live" | "demo" | "team";
-export type ProjectCategory = "saas" | "web" | "mobile" | "ecommerce";
+export type ProjectCategory = "saas" | "web" | "mobile" | "ecommerce" | "healthcare";
 
 export type ProjectImage = {
   /* Path under /public, or null while the screenshot is still to come (renders a marked placeholder). */
@@ -53,9 +53,19 @@ export type Project = {
     /* A second live app, e.g. a driver or admin app. */
     secondary?: { label: string; href: string };
     github?: string;
-    /* Path under /public to a short muted MP4 for the featured card. */
+    /* More apps or sites beyond live and secondary, e.g. a marketing website. */
+    more?: { label: string; href: string }[];
+    /* Path under /public to a short muted MP4; plays in the featured card and at the top of the project page. */
     video?: string;
   };
+  /* Shared demo accounts shown on the project page. Only for fictional demo data. */
+  demoLogins?: { accounts: string[]; password: string };
+  /* One sentence of verified evidence, e.g. test results. Shown under the features. */
+  proof?: string;
+  /* What the hosted demo can't do, shown in a bordered box. */
+  limits?: string;
+  /* Context about the project's origin, shown at the end of the page. */
+  note?: string;
   /* null when the year isn't known yet (PLACEHOLDER). */
   year: number | null;
 };
@@ -71,6 +81,7 @@ export const categoryLabel: Record<ProjectCategory, string> = {
   web: "Web apps",
   mobile: "Mobile",
   ecommerce: "E-commerce",
+  healthcare: "Healthcare",
 };
 
 export const allProjects: Project[] = [
@@ -116,6 +127,61 @@ export const allProjects: Project[] = [
       github: "https://github.com/aimenkhan007/convoyr",
       /* PLACEHOLDER: optional short muted loop, e.g. "/projects/convoyr/demo.mp4" */
     },
+    year: 2026,
+  },
+  {
+    slug: "wellmora",
+    title: "Wellmora",
+    oneLiner: "Telehealth and clinic platform: staff web app, patient mobile app and website",
+    type: "demo",
+    category: ["healthcare", "saas", "web", "mobile"],
+    featured: false,
+    status: "published",
+    role: "Designer and developer of the demo",
+    problem:
+      "Small clinics juggle scheduling, patient records and video visits across separate tools, and patients cannot see their own care in one place.",
+    features: [
+      "Week schedule per clinician with in-person and video visits, double-booking blocked",
+      "Patient record with vitals, visits, medications and lab results",
+      "Role-based access with an audit log that records every record read and its reason",
+      "Patient mobile app: book, join a video visit, view records, medication list",
+      "Reminders 24 hours and 1 hour before a visit",
+    ],
+    decisions: [
+      "One shared API and shared validation schemas for the staff app, patient app and site",
+      "Every patient-record read writes an audit event, with a required reason for staff",
+      "Free-tier hosting only, with a daily automatic data reset so the demo always starts clean",
+    ],
+    stack: ["Next.js", "React Native (Expo)", "Astro", "Node.js", "Express", "Prisma", "PostgreSQL", "Redis", "Docker", "Playwright", "Vercel", "GitHub Actions"],
+    images: [
+      { src: "/projects/wellmora/01-staff-today.webp", alt: "Wellmora staff app front desk view with today's appointments, waiting room and upcoming video visits", width: 1600, height: 1000 },
+      { src: "/projects/wellmora/02-staff-schedule.webp", alt: "Wellmora week schedule with a column per clinician and in-person and video visits", width: 1600, height: 1000 },
+      { src: "/projects/wellmora/03-staff-patient-record.webp", alt: "Wellmora patient record with vitals and lab results", width: 1600, height: 1000 },
+      { src: "/projects/wellmora/04-staff-audit-log.webp", alt: "Wellmora audit log listing each record read and change with user, action and reason", width: 1600, height: 1000 },
+      { src: "/projects/wellmora/08-website-hero.webp", alt: "Wellmora website home page with booking call to action and next available video slot", width: 1600, height: 1000 },
+      { src: "/projects/wellmora/09-website-doctors.webp", alt: "Wellmora website care team section with clinicians filtered by specialty", width: 1600, height: 641 },
+      { src: "/projects/wellmora/05-patient-home.webp", alt: "Wellmora patient app home with today's video visit and medication checklist", phone: true, width: 780, height: 1688 },
+      { src: "/projects/wellmora/06-patient-video.webp", alt: "Wellmora patient app video visit waiting room", phone: true, width: 780, height: 1688 },
+      { src: "/projects/wellmora/07-patient-book.webp", alt: "Wellmora patient app booking screen with clinician and time selection", phone: true, width: 780, height: 1688 },
+    ],
+    links: {
+      live: "https://wellmora-staff.vercel.app",
+      secondary: { label: "Patient app", href: "https://wellmora-app.vercel.app" },
+      more: [{ label: "Website", href: "https://wellmora-site.vercel.app" }],
+      github: "https://github.com/aimenkhan007/wellmora",
+      video: "/projects/wellmora/demo-flow.mp4",
+    },
+    demoLogins: {
+      accounts: ["frontdesk@wellmora.demo", "dr.siddiqui@wellmora.demo", "admin@wellmora.demo", "maya@wellmora.demo"],
+      password: "wellmora-demo",
+    },
+    /* Unit and API counts measured on 11 Dec 2026 by running both suites locally (39 API + 8 shared = 47, all passing). */
+    proof:
+      "47 unit and API tests and 8 end-to-end tests, run against the live sites, all passing. Automated accessibility checks pass on all three apps.",
+    limits:
+      "On the hosted demo the video call is simulated: you see the call screen, waiting room and admit flow, but nobody is on the other end. Real two-way video works when the project runs locally.",
+    note:
+      "Independent demo inspired by a hospital system I delivered with a team. I built the internal software, the website and all UI/UX of the original; the patient app was built by my agency colleagues. All data is fictional. Demo clinic, not a real medical service.",
     year: 2026,
   },
   {

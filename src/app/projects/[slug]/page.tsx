@@ -46,7 +46,9 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
   /* Skip any image whose file isn't in /public yet, so a screenshot still to come never renders broken. */
   const images = project.images.filter((img) => !img.src || existsSync(join(process.cwd(), "public", img.src)));
-  const [cover, ...gallery] = images;
+  const [cover, ...rest] = images;
+  /* With a video, the video fills the hero and the cover screenshot joins the gallery instead. */
+  const gallery = project.links.video ? images : rest;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -119,6 +121,41 @@ export default async function ProjectPage({ params }: Props) {
             </Block>
           )}
 
+          {project.proof && (
+            <Block title="Tested" className="border-t border-line">
+              <p className="max-w-3xl">{project.proof}</p>
+            </Block>
+          )}
+
+          {project.limits && (
+            <div className="border-t border-line px-5 py-10 sm:px-8">
+              <div className="panel max-w-3xl p-5 sm:p-6">
+                <h2 className="label mb-3">Demo limits</h2>
+                <p className="leading-relaxed text-fg/90">{project.limits}</p>
+              </div>
+            </div>
+          )}
+
+          {project.demoLogins && (
+            <Block title="Try it with a demo login" className="border-t border-line">
+              <dl className="grid max-w-3xl gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-[auto_1fr]">
+                <dt className="label pt-0.5">Accounts</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {project.demoLogins.accounts.map((a) => (
+                      <li key={a} className="chip text-fg">
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+                <dt className="label pt-0.5">Password</dt>
+                <dd className="text-fg">{project.demoLogins.password}</dd>
+              </dl>
+              <p className="mt-4 text-sm text-muted">Fictional demo accounts. The data resets automatically every day.</p>
+            </Block>
+          )}
+
           <Block title="Stack" className="border-t border-line">
             <StackChips stack={project.stack} />
           </Block>
@@ -143,6 +180,12 @@ export default async function ProjectPage({ params }: Props) {
                   </div>
                 ))}
             </div>
+          )}
+
+          {project.note && (
+            <Block title="About this project" className="border-t border-line">
+              <p className="max-w-3xl text-muted">{project.note}</p>
+            </Block>
           )}
 
           {/* Next project */}
@@ -173,8 +216,8 @@ function Block({ title, className = "", children }: { title: string; className?:
 }
 
 function ProjectLinks({ project }: { project: NonNullable<ReturnType<typeof getProject>> }) {
-  const { live, secondary, github } = project.links;
-  if (!live && !secondary && !github) return null;
+  const { live, secondary, more = [], github } = project.links;
+  if (!live && !secondary && more.length === 0 && !github) return null;
   return (
     <div className="mt-8 flex flex-wrap gap-3">
       {live && (
@@ -187,6 +230,11 @@ function ProjectLinks({ project }: { project: NonNullable<ReturnType<typeof getP
           {secondary.label} <ArrowUpRightIcon width={13} height={13} />
         </a>
       )}
+      {more.map((m) => (
+        <a key={m.href} href={m.href} target="_blank" rel="noreferrer" className="btn btn-secondary">
+          {m.label} <ArrowUpRightIcon width={13} height={13} />
+        </a>
+      ))}
       {github && (
         <a href={github} target="_blank" rel="noreferrer" className="btn btn-secondary">
           View code <ArrowUpRightIcon width={13} height={13} />

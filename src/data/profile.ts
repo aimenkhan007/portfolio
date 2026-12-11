@@ -81,13 +81,13 @@ export type SkillGroup = { title: string; items: string[] };
 /* Main grid: only skills backed by a published project or live site (named in the comment). */
 export const skills: SkillGroup[] = [
   { title: "Frontend", items: ["TypeScript", "React", "Next.js", "Astro", "Tailwind CSS"] }, // Convoyr, Digital X, this site
-  { title: "Mobile", items: ["Flutter", "Dart", "Riverpod", "Progressive web apps"] }, // Convoyr driver app, Kissan Ki Dukan
-  { title: "Backend & data", items: ["Supabase", "PostgreSQL & row-level security", "Firebase", "Cloudflare Workers & D1", "WordPress & WooCommerce", "PHP"] }, // Convoyr, Kissan Ki Dukan, Digital X, Esha Organics
-  { title: "Hosting & delivery", items: ["Vercel", "Cloudflare", "Git & GitHub", "Resend email"] }, // Convoyr, Digital X, this site
+  { title: "Mobile", items: ["Flutter", "Dart", "Riverpod", "React Native (Expo)", "Progressive web apps"] }, // Convoyr driver app, Wellmora patient app, Kissan Ki Dukan
+  { title: "Backend & data", items: ["Node.js & Express", "Prisma", "PostgreSQL & row-level security", "Redis", "Supabase", "Firebase", "Cloudflare Workers & D1", "WordPress & WooCommerce", "PHP"] }, // Wellmora, Convoyr, Kissan Ki Dukan, Digital X, Esha Organics
+  { title: "Hosting & delivery", items: ["Vercel", "Cloudflare", "Docker", "GitHub Actions", "Playwright", "Git & GitHub", "Resend email"] }, // Wellmora, Convoyr, Digital X, this site
 ];
 
 /* Shown as one line under the grid. Tools used in client work without a public project to point to yet. */
-export const alsoWorkWith = ["Shopify", "React Native", "Node.js", "OpenAI & Claude APIs", "n8n & Zapier automations"];
+export const alsoWorkWith = ["Shopify", "OpenAI & Claude APIs", "n8n & Zapier automations"];
 
 
 export type Experience = {
