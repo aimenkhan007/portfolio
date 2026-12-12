@@ -17,21 +17,21 @@ export const SHOW_FILTERS = false;
 
 /*
   Filter chips + cards. Filtering is client-side, so there is no page reload.
-  "All" leaves out the featured project (it has its own card above); a category
+  "All" leaves out the featured projects (they have their own cards above); a category
   filter searches every project, featured included, so no chip comes up empty.
-  With SHOW_FILTERS off the grid is always "All", so the featured project never repeats.
+  With SHOW_FILTERS off the grid is always "All", so a featured project never repeats.
 */
 export default function ProjectGrid({
   projects,
-  featuredSlug,
+  featuredSlugs,
 }: {
   projects: Project[];
-  featuredSlug: string;
+  featuredSlugs: string[];
 }) {
   const [filter, setFilter] = useState<ProjectCategory | "all">("all");
   const visible =
     filter === "all"
-      ? projects.filter((p) => p.slug !== featuredSlug)
+      ? projects.filter((p) => !featuredSlugs.includes(p.slug))
       : projects.filter((p) => p.category.includes(filter));
   const options: (ProjectCategory | "all")[] = ["all", ...categoriesInUse];
 

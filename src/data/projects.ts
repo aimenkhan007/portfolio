@@ -36,7 +36,7 @@ export type Project = {
   type: ProjectType;
   /* One or more; drives the filter chips. */
   category: ProjectCategory[];
-  /* The featured project gets the large card at the top of the Work section. Only one should be true. */
+  /* Featured projects get a large card (media, stack, Try live demo / View code / Case study) above the grid, in file order. */
   featured: boolean;
   status: "published" | "hidden";
   /* What Aimen personally did. Required for team projects. */
@@ -135,7 +135,7 @@ export const allProjects: Project[] = [
     oneLiner: "Telehealth and clinic platform: staff web app, patient mobile app and website",
     type: "demo",
     category: ["healthcare", "saas", "web", "mobile"],
-    featured: false,
+    featured: true,
     status: "published",
     role: "Designer and developer of the demo",
     problem:
@@ -318,6 +318,6 @@ function hidden(slug: string, title: string, category: ProjectCategory[], image:
 
 /* What the site renders. Components, pages, sitemap and metadata use these, never allProjects. */
 export const projects = allProjects.filter((p) => p.status === "published");
-export const featuredProject = projects.find((p) => p.featured) ?? projects[0];
+export const featuredProjects = projects.some((p) => p.featured) ? projects.filter((p) => p.featured) : projects.slice(0, 1);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const categoriesInUse = (Object.keys(categoryLabel) as ProjectCategory[]).filter((c) => projects.some((p) => p.category.includes(c)));
