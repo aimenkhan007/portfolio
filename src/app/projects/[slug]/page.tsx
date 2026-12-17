@@ -137,22 +137,28 @@ export default async function ProjectPage({ params }: Props) {
           )}
 
           {project.demoLogins && (
-            <Block title="Try it with a demo login" className="border-t border-line">
+            <Block title={project.demoLogins.title ?? "Try it with a demo login"} className="border-t border-line">
               <dl className="grid max-w-3xl gap-x-8 gap-y-2 font-mono text-sm sm:grid-cols-[auto_1fr]">
-                <dt className="label pt-0.5">Accounts</dt>
-                <dd>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {project.demoLogins.accounts.map((a) => (
-                      <li key={a} className="chip text-fg">
-                        {a}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-                <dt className="label pt-0.5">Password</dt>
+                {project.demoLogins.accounts && project.demoLogins.accounts.length > 0 && (
+                  <>
+                    <dt className="label pt-0.5">Accounts</dt>
+                    <dd>
+                      <ul className="flex flex-wrap gap-1.5">
+                        {project.demoLogins.accounts.map((a) => (
+                          <li key={a} className="chip text-fg">
+                            {a}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </>
+                )}
+                <dt className="label pt-0.5">{project.demoLogins.passwordLabel ?? "Password"}</dt>
                 <dd className="text-fg">{project.demoLogins.password}</dd>
               </dl>
-              <p className="mt-4 text-sm text-muted">Fictional demo accounts. The data resets automatically every day.</p>
+              <p className="mt-4 text-sm text-muted">
+                {project.demoLogins.note ?? "Fictional demo accounts. The data resets automatically every day."}
+              </p>
             </Block>
           )}
 

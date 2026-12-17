@@ -58,8 +58,10 @@ export type Project = {
     /* Path under /public to a short muted MP4; plays in the featured card and at the top of the project page. */
     video?: string;
   };
-  /* Shared demo accounts shown on the project page. Only for fictional demo data. */
-  demoLogins?: { accounts: string[]; password: string };
+  /* Shared demo accounts shown on the project page. Only for fictional demo data.
+     title, passwordLabel and note override the defaults ("Try it with a demo login", "Password",
+     the daily-reset line); leave accounts out for a password-only login such as a Shopify storefront. */
+  demoLogins?: { accounts?: string[]; password: string; title?: string; passwordLabel?: string; note?: string };
   /* One sentence of verified evidence, e.g. test results. Shown under the features. */
   proof?: string;
   /* What the hosted demo can't do, shown in a bordered box. */
@@ -182,6 +184,68 @@ export const allProjects: Project[] = [
       "On the hosted demo the video call is simulated: you see the call screen, waiting room and admit flow, but nobody is on the other end. Real two-way video works when the project runs locally.",
     note:
       "Independent demo inspired by a hospital system I delivered with a team. I built the internal software, the website and all UI/UX of the original; the patient app was built by my agency colleagues. All data is fictional. Demo clinic, not a real medical service.",
+    year: 2026,
+  },
+  {
+    slug: "hearthwell",
+    title: "Hearthwell",
+    oneLiner: "Remodeling company website on WordPress and a materials store on Shopify, both with custom themes",
+    type: "demo",
+    category: ["web", "ecommerce"],
+    featured: true,
+    status: "published",
+    role: "Designer and developer of the demo: the WordPress theme and plugin, the Shopify theme, the seed scripts and the tests",
+    problem:
+      "A remodeling company needs a site that turns visitors into quote requests, and a shop where homeowners can choose tile, flooring and fixtures, order samples and buy the right quantity without guessing.",
+    features: [
+      "Custom WordPress theme and plugin: 11 blocks, project and service-area pages, no page builder",
+      "Kitchen finish picker and a four-step cost estimator that carry into a five-step quote form",
+      "Shopify theme written from scratch with 40 demo products, colour swatches and filters that keep their state in the URL",
+      "Flooring calculator (room size plus 10% waste, rounded up to boxes) and free samples, up to 5 per order",
+      "Room kit builder that adds a whole kit in one request, and a 3D viewer that recolours with the chosen finish",
+    ],
+    decisions: [
+      "WordPress runs in WordPress Playground: one command starts it, a script exports a static copy to Cloudflare Pages, and a link opens the real WordPress site in the browser",
+      "Store filters use Shopify's own storefront filtering in a plain form, so a filtered page has its own address and still works without JavaScript",
+      "The five-sample limit is a browser-side demo rule, labelled as such; a real store would enforce it on the server with a Cart and Checkout Validation Function",
+    ],
+    stack: ["WordPress", "PHP", "Shopify (Liquid, Online Store 2.0)", "JavaScript", "GSAP", "esbuild", "WordPress Playground", "Cloudflare Pages", "Playwright", "axe-core"],
+    images: [
+      { src: "/projects/hearthwell/01-remodeling-home.webp", alt: "Hearthwell Remodeling home page with the headline, free estimate button and a kitchen illustration", width: 1600, height: 1000 },
+      { src: "/projects/hearthwell/02-finish-picker.webp", alt: "Kitchen finish picker with cabinet colour, countertop and floor swatches beside the kitchen preview", width: 1600, height: 1000 },
+      { src: "/projects/hearthwell/03-cost-estimator.webp", alt: "Cost estimator result showing a sample price range and how it was calculated", width: 1600, height: 1000 },
+      { src: "/projects/hearthwell/04-before-after.webp", alt: "Before and after slider comparing an old pink-tiled bathroom with the remodeled one", width: 1600, height: 1000 },
+      { src: "/projects/hearthwell/05-store-home.webp", alt: "Hearthwell Supply Shopify store home page with menu by room and product type", width: 1440, height: 900 },
+      { src: "/projects/hearthwell/06-store-product.webp", alt: "Tile product page with colour swatches, a box calculator and an Add free sample button", width: 1440, height: 900 },
+      { src: "/projects/hearthwell/07-store-filters.webp", alt: "Tile collection with material, price band and colour filters", width: 1440, height: 900 },
+      { src: "/projects/hearthwell/08-store-room-kits.webp", alt: "Room kit builder with kit choice, product steps and a live kit total", width: 1440, height: 900 },
+      { src: "/projects/hearthwell/09-remodeling-phone.webp", alt: "Hearthwell Remodeling home page on a phone with call and estimate buttons", phone: true, width: 780, height: 1688 },
+      { src: "/projects/hearthwell/10-store-product-phone.webp", alt: "Shopify tile product page on a phone", phone: true, width: 780, height: 1688 },
+      { src: "/projects/hearthwell/11-store-filters-phone.webp", alt: "Shopify tile collection with filters on a phone", phone: true, width: 780, height: 1688 },
+    ],
+    links: {
+      live: "https://hearthwell-remodeling.pages.dev",
+      secondary: {
+        label: "Real WordPress demo",
+        href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/main/playground/blueprint-web.json",
+      },
+      more: [{ label: "Shopify store", href: "https://hearthwell-supply.myshopify.com" }],
+      github: "https://github.com/aimenkhan007/hearthwell",
+    },
+    demoLogins: {
+      title: "Open the Shopify store",
+      passwordLabel: "Store password",
+      password: "cheiba",
+      note: "Hearthwell Supply is a password-protected Shopify development store. Checkout uses Shopify's test payment gateway, so no real orders or payments.",
+    },
+    /* Measured 17 Dec 2026: 15/15 Playwright tests against the live site, Lighthouse on /, /estimate/ and
+       /kitchen-remodeling/ (mobile and desktop, all 100), Shopify Theme Check 49 files with no offenses. */
+    proof:
+      "15 automated tests (titles, structured data, sitemap, image loading and axe accessibility checks on 9 pages) pass against the live remodeling site. Lighthouse scores 100 in all four categories on its home, kitchen and estimator pages, mobile and desktop. Shopify Theme Check: 49 files, no issues.",
+    limits:
+      "The remodeling site is a static copy of the WordPress site; its quote forms are in demo mode, so answers stay in the browser and are not sent anywhere. The real WordPress demo starts WordPress in your browser and takes about 30 to 40 seconds to load; nothing is saved when you close the tab.",
+    note:
+      "Independent demo inspired by remodeling and flooring sites I built for clients, rebuilt from scratch with custom themes. Fictional brand: the business, people, projects, prices and reviews are invented.",
     year: 2026,
   },
   {

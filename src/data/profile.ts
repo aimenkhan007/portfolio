@@ -67,7 +67,7 @@ export type Capability = { title: string; text: string; projects?: string[] };
 export const capabilities: Capability[] = [
   { title: "SaaS platforms", text: "Multi-tenant apps with roles, real-time data and per-customer data isolation.", projects: ["convoyr"] },
   { title: "Web applications", text: "Next.js, React and Astro apps and marketing sites, statically rendered where possible.", projects: ["convoyr", "digital-x"] },
-  { title: "E-commerce stores", text: "WooCommerce stores and custom storefronts with checkout, order tracking and local payment options.", projects: ["esha-organics", "kissan-ki-dukan"] },
+  { title: "E-commerce stores", text: "WooCommerce and Shopify stores and custom storefronts with checkout, order tracking and local payment options.", projects: ["esha-organics", "kissan-ki-dukan", "hearthwell"] },
   { title: "Mobile applications", text: "Cross-platform iOS and Android apps in Flutter, sharing a backend with the web app.", projects: ["convoyr"] },
   { title: "Business dashboards", text: "Admin panels, live maps and operational views that update without a refresh.", projects: ["convoyr"] },
   { title: "APIs & integrations", text: "Database functions, server endpoints, email delivery, spam protection and third-party services.", projects: ["digital-x", "convoyr"] },
@@ -82,12 +82,12 @@ export type SkillGroup = { title: string; items: string[] };
 export const skills: SkillGroup[] = [
   { title: "Frontend", items: ["TypeScript", "React", "Next.js", "Astro", "Tailwind CSS"] }, // Convoyr, Digital X, this site
   { title: "Mobile", items: ["Flutter", "Dart", "Riverpod", "React Native (Expo)", "Progressive web apps"] }, // Convoyr driver app, Wellmora patient app, Kissan Ki Dukan
-  { title: "Backend & data", items: ["Node.js & Express", "Prisma", "PostgreSQL & row-level security", "Redis", "Supabase", "Firebase", "Cloudflare Workers & D1", "WordPress & WooCommerce", "PHP"] }, // Wellmora, Convoyr, Kissan Ki Dukan, Digital X, Esha Organics
+  { title: "Backend & data", items: ["Node.js & Express", "Prisma", "PostgreSQL & row-level security", "Redis", "Supabase", "Firebase", "Cloudflare Workers & D1", "WordPress & WooCommerce", "Shopify themes (Liquid)", "PHP"] }, // Wellmora, Convoyr, Kissan Ki Dukan, Digital X, Esha Organics, Hearthwell
   { title: "Hosting & delivery", items: ["Vercel", "Cloudflare", "Docker", "GitHub Actions", "Playwright", "Git & GitHub", "Resend email"] }, // Wellmora, Convoyr, Digital X, this site
 ];
 
 /* Shown as one line under the grid. Tools used in client work without a public project to point to yet. */
-export const alsoWorkWith = ["Shopify", "OpenAI & Claude APIs", "n8n & Zapier automations"];
+export const alsoWorkWith = ["OpenAI & Claude APIs", "n8n & Zapier automations"];
 
 
 export type Experience = {
