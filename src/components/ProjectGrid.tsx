@@ -89,14 +89,14 @@ export default function ProjectGrid({
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <TypeBadge project={project} />
-                <h3 className="mt-3 flex items-start justify-between gap-3 text-lg font-medium tracking-tight text-fg">
+                <h4 className="mt-3 flex items-start justify-between gap-3 text-lg font-medium tracking-tight text-fg">
                   {project.title}
                   <ArrowUpRightIcon
                     width={16}
                     height={16}
                     className="mt-1 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                   />
-                </h3>
+                </h4>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
                   {project.oneLiner}
                 </p>

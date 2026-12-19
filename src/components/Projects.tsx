@@ -6,16 +6,18 @@ import ProjectGrid from "./ProjectGrid";
 import { StackChips, TypeBadge } from "./ProjectBits";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
 
-/* Featured projects as large cards, then every other published project in a grid. */
+/* The grid of non-featured projects (the live client sites) first, then the featured demo builds as large cards. */
 export default function Projects() {
   return (
     <Section id="work" index="03" label="Selected work" title="Products and systems I've helped build and ship." lead="Live client sites and my own demo builds. Open any project for the problem, my role and the technical decisions behind it.">
-      <div className="mb-14 grid gap-8">
+      <h3 className="label mb-5">Live client sites</h3>
+      <ProjectGrid projects={projects} featuredSlugs={featuredProjects.map((p) => p.slug)} />
+      <h3 className="label mb-5 mt-16">Demo builds</h3>
+      <div className="grid gap-8">
         {featuredProjects.map((p, i) => (
           <FeaturedCard key={p.slug} project={p} first={i === 0} />
         ))}
       </div>
-      <ProjectGrid projects={projects} featuredSlugs={featuredProjects.map((p) => p.slug)} />
     </Section>
   );
 }
@@ -36,9 +38,9 @@ function FeaturedCard({ project: f, first }: { project: Project; first: boolean 
           )}
           <TypeBadge project={f} />
         </p>
-        <h3 id={titleId} className="mt-5 text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl">
+        <h4 id={titleId} className="mt-5 text-3xl font-medium tracking-[-0.03em] text-fg sm:text-4xl">
           {f.title}
-        </h3>
+        </h4>
         <p className="mt-4 leading-relaxed text-muted">{f.oneLiner}</p>
         <div className="mt-6">
           <StackChips stack={f.stack} limit={6} />
