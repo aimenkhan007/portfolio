@@ -67,7 +67,7 @@ export type Capability = { title: string; text: string; projects?: string[] };
 export const capabilities: Capability[] = [
   { title: "SaaS platforms", text: "Multi-tenant apps with roles, real-time data and per-customer data isolation.", projects: ["convoyr"] },
   { title: "Web applications", text: "Next.js, React and Astro apps and marketing sites, statically rendered where possible.", projects: ["convoyr", "digital-x"] },
-  { title: "E-commerce stores", text: "WooCommerce and Shopify stores and custom storefronts with checkout, order tracking and local payment options.", projects: ["esha-organics", "kissan-ki-dukan", "hearthwell"] },
+  { title: "E-commerce stores", text: "WooCommerce and Shopify stores and custom storefronts with checkout, order tracking and local payment options.", projects: ["esha-organics", "kissan-ki-dukan", "hearthwell", "ember-oak"] },
   { title: "Mobile applications", text: "Cross-platform iOS and Android apps in Flutter, sharing a backend with the web app.", projects: ["convoyr"] },
   { title: "Business dashboards", text: "Admin panels, live maps and operational views that update without a refresh.", projects: ["convoyr"] },
   { title: "APIs & integrations", text: "Database functions, server endpoints, email delivery, spam protection and third-party services.", projects: ["digital-x", "convoyr"] },

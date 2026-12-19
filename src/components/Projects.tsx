@@ -46,7 +46,7 @@ function FeaturedCard({ project: f, first }: { project: Project; first: boolean 
         <div className="mt-auto flex flex-wrap items-center gap-3 pt-8">
           {f.links.live && (
             <a href={f.links.live} target="_blank" rel="noreferrer" className="btn btn-primary">
-              {f.type === "demo" ? "Try live demo" : "Visit live site"} <ArrowUpRightIcon width={13} height={13} />
+              {f.type === "demo" && !f.links.demos?.length ? "Try live demo" : "Visit live site"} <ArrowUpRightIcon width={13} height={13} />
             </a>
           )}
           {f.links.github && (

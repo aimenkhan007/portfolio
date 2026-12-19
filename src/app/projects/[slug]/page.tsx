@@ -222,13 +222,45 @@ function Block({ title, className = "", children }: { title: string; className?:
 }
 
 function ProjectLinks({ project }: { project: NonNullable<ReturnType<typeof getProject>> }) {
-  const { live, secondary, more = [], github } = project.links;
-  if (!live && !secondary && more.length === 0 && !github) return null;
+  const { live, secondary, more = [], github, demos = [] } = project.links;
+  if (!live && !secondary && more.length === 0 && !github && demos.length === 0) return null;
+  /* With demo links: live web links (and code) on the first row, demo links on a labelled row beneath. */
+  if (demos.length > 0) {
+    return (
+      <div className="mt-8 grid gap-5">
+        <div>
+          <p className="label mb-3">Live site</p>
+          <div className="flex flex-wrap gap-3">
+            <LinkButtons project={project} />
+          </div>
+        </div>
+        <div>
+          <p className="label mb-3">Demo</p>
+          <div className="flex flex-wrap gap-3">
+            {demos.map((d) => (
+              <a key={d.href} href={d.href} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                {d.label} <ArrowUpRightIcon width={13} height={13} />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="mt-8 flex flex-wrap gap-3">
+      <LinkButtons project={project} />
+    </div>
+  );
+}
+
+function LinkButtons({ project }: { project: NonNullable<ReturnType<typeof getProject>> }) {
+  const { live, secondary, more = [], github, demos = [] } = project.links;
+  return (
+    <>
       {live && (
         <a href={live} target="_blank" rel="noreferrer" className="btn btn-primary">
-          {project.type === "demo" ? "Try live demo" : "Visit live site"} <ArrowUpRightIcon width={13} height={13} />
+          {project.type === "demo" && demos.length === 0 ? "Try live demo" : "Visit live site"} <ArrowUpRightIcon width={13} height={13} />
         </a>
       )}
       {secondary && (
@@ -246,6 +278,6 @@ function ProjectLinks({ project }: { project: NonNullable<ReturnType<typeof getP
           View code <ArrowUpRightIcon width={13} height={13} />
         </a>
       )}
-    </div>
+    </>
   );
 }

@@ -55,6 +55,9 @@ export type Project = {
     github?: string;
     /* More apps or sites beyond live and secondary, e.g. a marketing website. */
     more?: { label: string; href: string }[];
+    /* Demo versions (e.g. a WordPress Playground link). When set, the project page shows the live web links
+       and code on one row and these on a labelled "Demo" row beneath; the main button reads "Visit live site". */
+    demos?: { label: string; href: string }[];
     /* Path under /public to a short muted MP4; plays in the featured card and at the top of the project page. */
     video?: string;
   };
@@ -225,11 +228,13 @@ export const allProjects: Project[] = [
     ],
     links: {
       live: "https://hearthwell-remodeling.pages.dev",
-      secondary: {
-        label: "Real WordPress demo",
-        href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/main/playground/blueprint-web.json",
-      },
       more: [{ label: "Shopify store", href: "https://hearthwell-supply.myshopify.com" }],
+      demos: [
+        {
+          label: "Real WordPress demo",
+          href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/main/playground/blueprint-web.json",
+        },
+      ],
       github: "https://github.com/aimenkhan007/hearthwell",
     },
     demoLogins: {
@@ -246,6 +251,60 @@ export const allProjects: Project[] = [
       "The remodeling site is a static copy of the WordPress site; its quote forms are in demo mode, so answers stay in the browser and are not sent anywhere. The real WordPress demo starts WordPress in your browser and takes about 30 to 40 seconds to load; nothing is saved when you close the tab.",
     note:
       "Independent demo inspired by remodeling and flooring sites I built for clients, rebuilt from scratch with custom themes. Fictional brand: the business, people, projects, prices and reviews are invented.",
+    year: 2026,
+  },
+  {
+    slug: "ember-oak",
+    title: "Ember & Oak",
+    oneLiner: "Restaurant website on WordPress with WooCommerce pickup ordering and a custom table reservations plugin",
+    type: "demo",
+    category: ["web", "ecommerce"],
+    featured: true,
+    status: "published",
+    role: "Designer and developer of the demo: the WordPress theme, both plugins, the static export and the tests",
+    problem:
+      "A busy restaurant needs a site where guests can browse the menu, order for pickup and book a table, without the kitchen taking more orders per slot than it can cook or two guests getting the same last table.",
+    features: [
+      "Menu with course tabs, dietary filters and a dish window with add-ons and spice level",
+      "WooCommerce pickup ordering in 15-minute slots, up to 8 orders per slot, checked on the server",
+      "Custom reservations plugin with a REST API, cancel-by-link, an admin day view and CSV export",
+      "Demo gift cards and an events enquiry form; emails are written to an in-admin log instead of being sent",
+      "Hero video, embers and scroll animation that all switch off with reduced motion",
+    ],
+    decisions: [
+      "Bookings take a per-date lock, so two parallel requests can't both get the last seat: a test sends them at once and expects one 201 and one 409",
+      "Animation libraries (GSAP, ScrollTrigger, Lenis) load only when motion is allowed, after the page is idle: the home page loads 5.9 KB of JavaScript up front",
+      "The public demo runs in WordPress Playground, pinned to a git tag and an exact WooCommerce version, and a Node crawler exports a 36-page static copy to GitHub Pages",
+    ],
+    stack: ["WordPress", "PHP", "WooCommerce", "JavaScript", "Vite", "GSAP", "Lenis", "WordPress REST API", "WordPress Playground", "GitHub Pages", "Playwright", "PHPUnit"],
+    images: [
+      { src: "/projects/ember-oak/01-home.webp", alt: "Ember & Oak home page with a wood-fired oven hero and Book a table and Order pickup buttons", width: 1600, height: 1000 },
+      { src: "/projects/ember-oak/02-menu.webp", alt: "Ember & Oak menu with course tabs, dietary filters and dish cards with prices", width: 1600, height: 1000 },
+      { src: "/projects/ember-oak/03-dish-modal.webp", alt: "Dish window for a wood-fired margherita with ingredients, add-ons and an Add to order button", width: 1600, height: 1000 },
+      { src: "/projects/ember-oak/04-reservations.webp", alt: "Table booking form with date, party size and 15-minute time slots", width: 1600, height: 1000 },
+      { src: "/projects/ember-oak/05-pickup-checkout.webp", alt: "Pickup checkout with a 15-minute slot picker and Pay at pickup, no card fields", width: 1600, height: 1000 },
+      { src: "/projects/ember-oak/06-home-phone.webp", alt: "Ember & Oak home page on a phone", phone: true, width: 780, height: 1688 },
+      { src: "/projects/ember-oak/07-menu-phone.webp", alt: "Ember & Oak menu with filters on a phone", phone: true, width: 780, height: 1688 },
+      { src: "/projects/ember-oak/08-dish-modal-phone.webp", alt: "Dish window for a margherita on a phone", phone: true, width: 780, height: 1688 },
+    ],
+    links: {
+      live: "https://aimenkhan007.github.io/ember-oak/",
+      github: "https://github.com/aimenkhan007/ember-oak",
+      demos: [
+        {
+          label: "WordPress demo",
+          href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/ember-oak/main/blueprint.json",
+        },
+      ],
+    },
+    /* PHPUnit re-run 19 Dec 2026 (21 + 6 = 27, all OK). Playwright counts and axe from the project's docs/REPORT.md
+       (18-19 Dec 2026). Lighthouse re-run on the live Pages site 19 Dec 2026: home mobile 99/100/100/100, the rest 100. */
+    proof:
+      "27 PHPUnit tests, including a race test against double booking, and 41 Playwright tests (40 passed and 1 skipped on the public demo). axe finds no accessibility violations on the home, menu, reservations and checkout pages. On the live site, Lighthouse scores 99 to 100 for performance and 100 for accessibility, best practices and SEO on the home and menu pages, mobile and desktop.",
+    limits:
+      "The live site is a read-only static copy: the menu, filters and dish details work, while ordering, booking, gift cards and enquiries open the WordPress demo. The WordPress demo runs in your browser and takes a minute or two to start the first time, logs every visitor in as admin, and resets when the tab closes. Payment is Pay at pickup only and no emails are sent.",
+    note:
+      "Independent demo inspired by restaurant and e-commerce sites I have built. Fictional restaurant and data. Photos and video are from Pixabay.",
     year: 2026,
   },
   {
