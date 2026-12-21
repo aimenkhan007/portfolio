@@ -54,7 +54,8 @@ export type Project = {
     secondary?: { label: string; href: string };
     github?: string;
     /* More apps or sites beyond live and secondary, e.g. a marketing website. */
-    more?: { label: string; href: string }[];
+    /* `password` is shown inside the button in its real case (buttons are uppercase). */
+    more?: { label: string; href: string; password?: string }[];
     /* Demo versions (e.g. a WordPress Playground link). When set, the project page shows the live web links
        and code on one row and these on a labelled "Demo" row beneath; the main button reads "Visit live site". */
     demos?: { label: string; href: string }[];
@@ -229,7 +230,7 @@ export const allProjects: Project[] = [
     ],
     links: {
       live: "https://hearthwell-remodeling.pages.dev",
-      more: [{ label: "Shopify store", href: "https://hearthwell-supply.myshopify.com" }],
+      more: [{ label: "Hearthwell Supply (Shopify store)", href: "https://hearthwell-supply.myshopify.com", password: "cheiba" }],
       demos: [
         {
           label: "Real WordPress demo",

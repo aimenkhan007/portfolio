@@ -270,7 +270,16 @@ function LinkButtons({ project }: { project: NonNullable<ReturnType<typeof getPr
       )}
       {more.map((m) => (
         <a key={m.href} href={m.href} target="_blank" rel="noreferrer" className="btn btn-secondary">
-          {m.label} <ArrowUpRightIcon width={13} height={13} />
+          <span>
+            {m.label}
+            {m.password && (
+              <>
+                {" "}
+                · password: <span className="normal-case">{m.password}</span>
+              </>
+            )}
+          </span>{" "}
+          <ArrowUpRightIcon width={13} height={13} />
         </a>
       ))}
       {github && (
