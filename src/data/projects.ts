@@ -399,29 +399,30 @@ export const allProjects: Project[] = [
   },
 
   /* ---------------------------------------------------------------- Hidden
-     Kept for reference. Not rendered anywhere, not in the sitemap or metadata.
+     Kept for reference. Not rendered anywhere, not in the sitemap or metadata. Their old
+     AI-generated cover images were deleted (21 Dec 2026); add real screenshots before publishing.
      Before publishing one: confirm your role, remove unverified figures, set status. */
-  hidden("clinic-telehealth", "Clinic & Telehealth Platform", ["saas", "mobile"], "/projects/clinic-platform.jpg",
+  hidden("clinic-telehealth", "Clinic & Telehealth Platform", ["saas", "mobile"],
     "Scheduling, patient records, video consultations and insurance claims, with a staff web dashboard and a patient app."),
-  hidden("custom-erp", "Custom ERP & Integration Platform", ["saas", "web"], "/projects/erp-platform.jpg",
+  hidden("custom-erp", "Custom ERP & Integration Platform", ["saas", "web"],
     "A custom ERP core with an API layer connecting finance, supply chain and HR systems, with pipeline monitoring."),
-  hidden("treasury-dashboard", "Real-time Treasury Dashboard", ["saas", "web"], "/projects/fintech-treasury.jpg",
+  hidden("treasury-dashboard", "Real-time Treasury Dashboard", ["saas", "web"],
     "Dashboard for a finance team: multi-currency balances, cash-flow forecasting, settlements and alerts."),
-  hidden("fleet-logistics", "Fleet & Logistics Management", ["saas", "mobile"], "/projects/fleet-logistics.jpg",
+  hidden("fleet-logistics", "Fleet & Logistics Management", ["saas", "mobile"],
     "Dispatch software with a live vehicle map, ETAs and a driver tablet app for proof of delivery."),
-  hidden("project-management-saas", "Project Management SaaS", ["saas", "web"], "/projects/project-management.jpg",
+  hidden("project-management-saas", "Project Management SaaS", ["saas", "web"],
     "A team workspace with sprint boards, progress tracking and a shared calendar."),
-  hidden("ride-hailing", "Ride-hailing & Car Rental Apps", ["mobile"], "/projects/ride-hailing.jpg",
+  hidden("ride-hailing", "Ride-hailing & Car Rental Apps", ["mobile"],
     "Rider, driver and car rental apps on one real-time platform with GPS tracking and in-app payments."),
-  hidden("food-delivery", "Food Delivery App", ["mobile"], "/projects/food-delivery.jpg",
+  hidden("food-delivery", "Food Delivery App", ["mobile"],
     "Food delivery app with restaurant discovery, meal customization and live courier tracking."),
-  hidden("restaurant-ordering", "Restaurant Ordering & Loyalty App", ["mobile"], "/projects/restaurant-app.jpg",
+  hidden("restaurant-ordering", "Restaurant Ordering & Loyalty App", ["mobile"],
     "Order-ahead, table booking and rewards for a restaurant group, connected to the kitchen and till."),
-  hidden("smart-home", "Smart Home Control App", ["mobile"], "/projects/smart-home.jpg",
+  hidden("smart-home", "Smart Home Control App", ["mobile"],
     "Controls lights, climate and audio with energy tracking, plus a companion smartwatch app."),
 ];
 
-function hidden(slug: string, title: string, category: ProjectCategory[], image: string, oneLiner: string): Project {
+function hidden(slug: string, title: string, category: ProjectCategory[], oneLiner: string): Project {
   return {
     slug,
     title,
@@ -435,7 +436,7 @@ function hidden(slug: string, title: string, category: ProjectCategory[], image:
     features: [],
     decisions: [],
     stack: [],
-    images: [{ src: image, alt: `${title} screenshot` }],
+    images: [{ src: null, alt: `${title}: screenshot to be added` }],
     links: {},
     year: null,
   };
