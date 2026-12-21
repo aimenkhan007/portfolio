@@ -233,7 +233,7 @@ export const allProjects: Project[] = [
       demos: [
         {
           label: "Real WordPress demo",
-          href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/v2.0.0/playground/blueprint-web.json",
+          href: "https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/aimenkhan007/hearthwell/v2.0.1/playground/blueprint-web.json",
         },
       ],
       github: "https://github.com/aimenkhan007/hearthwell",
